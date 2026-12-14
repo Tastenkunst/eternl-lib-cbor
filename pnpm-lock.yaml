@@ -15,8 +15,8 @@ importers:
         specifier: 0.70.0
         version: 0.70.0
       '@eternl/tools':
-        specifier: 0.70.0
-        version: 0.70.0(@noble/hashes@2.4.0)(@scure/base@2.4.0)
+        specifier: 0.70.1
+        version: 0.70.1(@noble/hashes@2.4.0)(@scure/base@2.4.0)
     devDependencies:
       '@changesets/cli':
         specifier: 3.1.0
@@ -112,8 +112,8 @@ packages:
   '@eternl/primitives@0.70.0':
     resolution: {integrity: sha512-N9juL1lEohi62KOqQg+6jIGViPwBKdc1UFT7qJ6+uW4YlNz2yLsCgRCmo1svs+nXkhA5rx8Ke8AVhhbmQZehtA==}
 
-  '@eternl/tools@0.70.0':
-    resolution: {integrity: sha512-NyT/EUvfNaQCMNjzWZPhV/gfZsooH+39OveTwvk4uZydsIBaXdWoIrEMKS4iy38nJCCbieo5j1WVF0gdFnXFSw==}
+  '@eternl/tools@0.70.1':
+    resolution: {integrity: sha512-IEZKhhT7lIxa4fZG+HgEl85M5AGAkHzHsf9h7DsHe2h5mK+sFg5Yft+PHv/YTD8wFcuYJLx7pzXCaGgpRvSkXQ==}
     peerDependencies:
       '@noble/hashes': 2.4.0
       '@scure/base': 2.4.0
@@ -980,7 +980,7 @@ snapshots:
 
   '@eternl/primitives@0.70.0': {}
 
-  '@eternl/tools@0.70.0(@noble/hashes@2.4.0)(@scure/base@2.4.0)':
+  '@eternl/tools@0.70.1(@noble/hashes@2.4.0)(@scure/base@2.4.0)':
     dependencies:
       '@eternl/big': 0.70.0
       '@noble/hashes': 2.4.0

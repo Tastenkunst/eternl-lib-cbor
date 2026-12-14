@@ -2,12 +2,15 @@
 
 This history summarizes CBOR releases. Earlier npm versions retain their original terms.
 
-## Unreleased
+## 0.70.1
 
-- Add `@eternl/cbor/codec` for generic CBOR operations. Preserve the existing import paths and share the script hash implementation while retaining original byte selection.
-- Preserve integers outside the JavaScript safe range as decimal strings in metadata JSON. Require bigint for unsafe numeric inputs to metadata construction.
-- Pin the three runtime and type dependencies to their public 0.70.0 releases. Include standalone build configuration, test inputs and a packed consumer check in the source checkout.
-- Prepare the standalone Apache-2.0 repository with source attributions and packed license checks.
+### Patch Changes
+
+- Expose the generic codec at `@eternl/cbor/codec` and separate it from Cardano ledger encoding, hashing and validation. Keep the existing exports, load only the required tools subpaths and share the script hash calculation.
+- Publish CBOR from its standalone repository under Apache-2.0. Include Cardano Ledger and Vacuumlabs notices, pin public dependencies and verify each package entry point.
+- Preserve large integer values and keys as decimal strings in metadata JSON. Require bigint for unsafe numeric inputs to metadata construction.
+- Updated dependencies
+  - @eternl/tools@0.70.1
 
 ## 0.70.0
 

@@ -1,6 +1,6 @@
 {
   "name": "@eternl/cbor",
-  "version": "0.70.0",
+  "version": "0.70.1",
   "description": "CBOR primitives, Cardano encoders/decoders and a limited UPLC/Flat codec for script inspection and parameters",
   "license": "Apache-2.0",
   "repository": {
@@ -177,7 +177,7 @@
   "dependencies": {
     "@eternl/big": "0.70.0",
     "@eternl/primitives": "0.70.0",
-    "@eternl/tools": "0.70.0"
+    "@eternl/tools": "0.70.1"
   },
   "publishConfig": {
     "access": "public"
