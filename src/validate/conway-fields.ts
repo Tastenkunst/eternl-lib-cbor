@@ -1,0 +1,113 @@
+import { type CborValue }     from '../lib'
+import { conwayAddress }      from './conway-address'
+import {
+  conwayBlock,
+  conwayHeader,
+  conwayHeaderBody,
+  conwayOperationalCert,
+}                             from './conway-block'
+import {
+  conwayBigInt,
+  conwayBoundedBytes,
+}                             from './conway-data'
+import {
+  conwayCertificate,
+  conwayCertificates,
+  conwayConstitution,
+  conwayDRep,
+  conwayGovAction,
+  conwayPoolMetadata,
+  conwayProposal,
+  conwayProposals,
+  conwayProtocolParameters,
+  conwayRationalTuple,
+  conwayRelay,
+  conwayRewardAccount,
+  conwayText,
+  conwayVoter,
+  conwayVotes,
+  conwayVotingProcedure,
+  conwayWithdrawals,
+}                             from './conway-ledger'
+import {
+  conwayAuxiliaryArray,
+  conwayAuxiliaryData,
+  conwayAuxiliaryMap,
+  conwayAuxiliaryScripts,
+  conwayMetadata,
+  conwayMetadatum,
+}                             from './conway-metadata'
+import { conwayPrimitives }   from './conway-primitives'
+import {
+  conwayBody,
+  conwayDatum,
+  conwayEmbeddedData,
+  conwayOutput,
+  conwayRedeemer,
+  conwayRedeemers,
+  conwayScript,
+  conwayTransaction,
+  conwayWitnessSet,
+}                             from './conway-transaction'
+import { conwayBytes }        from './conway-value'
+import { uint }               from './dijkstra-value'
+
+// Conway protocol 11 structural decoding follows the ledger decoder, including
+// constraints which its generation-oriented CDDL cannot express. Validation
+// leaves the authored tree unchanged and is separate from transaction policy.
+export const conwayFields     = {
+  ...conwayPrimitives,
+  address:                    conwayAddress,
+  reward_account:             conwayRewardAccount,
+  auxiliary_data:             conwayAuxiliaryData,
+  auxiliary_data_array:       conwayAuxiliaryArray,
+  auxiliary_data_map:         conwayAuxiliaryMap,
+  auxiliary_scripts:          conwayAuxiliaryScripts,
+  metadata:                   conwayMetadata,
+  metadatum:                  conwayMetadatum,
+  big_int:                    conwayBigInt,
+  bounded_bytes:              conwayBoundedBytes,
+  block_number:               (value, position) => { uint(value, position) },
+  epoch:                      (value, position) => { uint(value, position) },
+  slot:                       (value, position) => { uint(value, position) },
+  kes_period:                 (value, position) => { uint(value, position) },
+  language:                   (value, position) => { uint(value, position, 2n) },
+  major_protocol_version:     (value, position) => { uint(value, position, 12n) },
+  vote:                       (value, position) => { uint(value, position, 2n) },
+  url:                        conwayText,
+  dns_name:                   conwayText,
+  ipv4:                       (value, position) => { conwayBytes(value, position, 4) },
+  ipv6:                       (value, position) => { conwayBytes(value, position, 16) },
+  certificate:                conwayCertificate,
+  certificates:               conwayCertificates,
+  constitution:               conwayConstitution,
+  drep:                       conwayDRep,
+  relay:                      conwayRelay,
+  pool_metadata:              conwayPoolMetadata,
+  pool_voting_thresholds:      (value, position) => conwayRationalTuple(value, position, 5, true),
+  drep_voting_thresholds:      (value, position) => conwayRationalTuple(value, position, 10, true),
+  ex_unit_prices:             (value, position) => conwayRationalTuple(value, position, 2, false),
+  gov_action:                 conwayGovAction,
+  proposal_procedure:         conwayProposal,
+  proposal_procedures:        conwayProposals,
+  protocol_param_update:      conwayProtocolParameters,
+  voter:                      conwayVoter,
+  voting_procedure:           conwayVotingProcedure,
+  voting_procedures:          conwayVotes,
+  withdrawals:                conwayWithdrawals,
+  data:                       conwayEmbeddedData,
+  datum_option:               conwayDatum,
+  transaction_output:        conwayOutput,
+  alonzo_transaction_output: (value, position) => conwayOutput(value, position, 'array'),
+  babbage_transaction_output: (value, position) => conwayOutput(value, position, 'map'),
+  redeemer:                   conwayRedeemer,
+  redeemers:                  conwayRedeemers,
+  script:                     conwayScript,
+  transaction_witness_set:    conwayWitnessSet,
+  transaction_body:           conwayBody,
+  transaction:                conwayTransaction,
+  operational_cert:           conwayOperationalCert,
+  header_body:                conwayHeaderBody,
+  header:                     conwayHeader,
+  block:                      conwayBlock,
+} satisfies Record<string, (value: CborValue, position: string) => void>

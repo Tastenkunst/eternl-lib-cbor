@@ -1,0 +1,45 @@
+# @eternl/cbor
+
+> CBOR primitives, Cardano encoders/decoders and a limited UPLC/Flat codec for script inspection and parameters Visibility: public. License: Apache-2.0.
+
+## Docs
+
+- [`README.md`](./README.md)
+- [`CHANGELOG.md`](./CHANGELOG.md)
+- [`package.json`](./package.json)
+
+## Entry Points
+
+- [`@eternl/cbor`](./dist/index.d.mts)
+- [`@eternl/cbor/codec`](./dist/codec.d.mts)
+- [`@eternl/cbor/convert`](./dist/convert/index.d.mts)
+- [`@eternl/cbor/decode`](./dist/decode/index.d.mts)
+- [`@eternl/cbor/decode-buffer`](./dist/decode-buffer/index.d.mts)
+- [`@eternl/cbor/decode-buffer/blocks`](./dist/decode-buffer/blocks.d.mts)
+- [`@eternl/cbor/decode-buffer/dijkstra`](./dist/decode-buffer/dijkstra.d.mts)
+- [`@eternl/cbor/decode-buffer/types`](./dist/decode-buffer/types.d.mts)
+- [`@eternl/cbor/decode/dijkstra`](./dist/decode/dijkstra.d.mts)
+- [`@eternl/cbor/decode/script`](./dist/decode/script.d.mts)
+- [`@eternl/cbor/decode/types`](./dist/decode/types.d.mts)
+- [`@eternl/cbor/encode`](./dist/encode/index.d.mts)
+- [`@eternl/cbor/encode/blocks`](./dist/encode/blocks.d.mts)
+- [`@eternl/cbor/encode/conway`](./dist/encode/conway.d.mts)
+- [`@eternl/cbor/encode/dijkstra`](./dist/encode/dijkstra.d.mts)
+- [`@eternl/cbor/encode/dijkstra-reference`](./dist/encode/dijkstra-reference.d.mts)
+- [`@eternl/cbor/encode/types`](./dist/encode/types.d.mts)
+- [`@eternl/cbor/facts`](./dist/facts/index.d.mts)
+- [`@eternl/cbor/lib`](./dist/lib/index.d.mts)
+- [`@eternl/cbor/lib/reader`](./dist/lib/reader.d.mts)
+- [`@eternl/cbor/lib/util`](./dist/lib/util.d.mts)
+- [`@eternl/cbor/metadata`](./dist/metadata/index.d.mts)
+- [`@eternl/cbor/uplc`](./dist/uplc/index.d.mts)
+- [`@eternl/cbor/validate`](./dist/validate/index.d.mts)
+- [`@eternl/cbor/validate/conway`](./dist/validate/conway.d.mts)
+- [`@eternl/cbor/validate/dijkstra`](./dist/validate/dijkstra.d.mts)
+- [`@eternl/cbor/validate/dijkstra-reference`](./dist/validate/dijkstra-reference.d.mts)
+- [`@eternl/cbor/validate/types`](./dist/validate/types.d.mts)
+
+## Optional
+
+- [`LICENSE`](./LICENSE)
+- [`dist/`](./dist/)

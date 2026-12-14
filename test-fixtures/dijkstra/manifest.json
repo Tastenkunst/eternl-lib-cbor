@@ -1,0 +1,70 @@
+{
+  "musashi-populated.cbor": {
+    "bytes": 88819,
+    "sha256": "4722f8761f085875da3280ba35a62559a4f193aab4f863058b8e9810593085af"
+  },
+  "musashi-empty.cbor": {
+    "bytes": 864,
+    "sha256": "6e8b50f3626a17c3113de0cf0238c5073e730abf1bdbdcbe17f437e196206c53"
+  },
+  "ledger-transaction.cbor": {
+    "bytes": 15378,
+    "sha256": "78f88872bb3d82da0b0214b1715298059658c1ab7ebd744c945db30abcb35efc"
+  },
+  "semantic-coverage.cbor": {
+    "bytes": 13254,
+    "sha256": "29d9f474f44ecfea18180a1b422ab67f61cac8a2dd3e57f6d268edc42dd07c87"
+  },
+  "semantic-block.cbor": {
+    "bytes": 14210,
+    "sha256": "1f9214c2201e07d44613b30bf50d9be40eae81ac38f731f8b0df326e00324a94"
+  },
+  "musashi-child.cbor": {
+    "bytes": 1956,
+    "sha256": "d5e7b48ab143dca5752efa9c6a4f8ef5a65e849c55a61c538f282de7b3d86b30"
+  },
+  "pinned-ledger.cddl": {
+    "bytes": 29284,
+    "sha256": "a34ac77a567eb41054e8ca756a66449e95919e4dbf339b5750b0d8a87807b3d1"
+  },
+  "dijkstranet-first.cbor": {
+    "bytes": 860,
+    "sha256": "6ba8d94f7fcd9339acfeab16e08fbffc0f9a2249b8a87885f3c74115482b303f"
+  },
+  "dijkstranet-populated.cbor": {
+    "bytes": 1109,
+    "sha256": "b0c367099d227ce5127dfa6c3cca26dd2d579a621000c5a8f48a51e517f4a84b"
+  },
+  "targeted/signing/submission.cbor": {
+    "bytes": 494,
+    "sha256": "24b3b5ee97635611838ec7c5a78525abece64d33457e0e7b83ce2c7021674097"
+  },
+  "targeted/constraints/submission.cbor": {
+    "bytes": 717,
+    "sha256": "735adf270cafe61ffbe80480ee874b8c31b994d0e1b8b84d1eef27414a320656"
+  },
+  "targeted/drep/submission.cbor": {
+    "bytes": 883,
+    "sha256": "d4489a35077b415cf3432b4a285e99100fe2a6477117e953f9726bd8d960029e"
+  },
+  "targeted/mint/submission.cbor": {
+    "bytes": 610,
+    "sha256": "70082f99419ffa3377b0259a19f5fda56547bd63c6b3a1512ab05a954c466408"
+  },
+  "targeted/references-create/submission.cbor": {
+    "bytes": 706,
+    "sha256": "7d4d5992f29ee8ab8a64bcdc872b38d7e85fff33bb54b062d7878c0b2c466e5e"
+  },
+  "targeted/byron-spend/submission.cbor": {
+    "bytes": 644,
+    "sha256": "19003e0d4c1acfc13680d69ace7835752d031ac91b31d392e737a4ee8abce1d1"
+  },
+  "reference-script-syntax.json": {
+    "bytes": 15856,
+    "sha256": "98cdd7650d95a5b93422d36bdab6dc3f73c85289836a16382fb976e86218984e"
+  },
+  "protocol-parameters-cli.json": {
+    "bytes": 24642,
+    "sha256": "4a3bda4461fcb5c60a8c87a97352a784a726cd79c7a4a54dbc9cadd0dddf62be"
+  }
+}

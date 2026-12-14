@@ -1,0 +1,189 @@
+{
+  "headerHash": "f00498d513ceb90a0253e0b575008689909887d1f6666b53de91f161eef344d3",
+  "header": {
+    "blockNumber": "142560",
+    "slot": "3166508",
+    "prevHash": "043ba8225dcd6fa365a35051fdb344c21c6daf5703612856eb142e47e8bb128d",
+    "issuerVKey": "e2450efc979b3a0876ba8665e55b99165922b92bcd739a49079327f883a00fb6",
+    "vrfVKey": "b5716412d90d158b63d10c64bb83bd2a3a901823797a430372518470b2803daf",
+    "vrfResult": {
+      "output": "ba52c013e7daa70ba9374649f61a4ec5ff845520574f60121eca9e8138cbd3d9eea1c7334061044006622944998a6c79d044f3c8dfb1caf9deca29f3f8351e37",
+      "proof": "ade1a3f3460c604fdf3a6110cd9231ae5b2d3e97972ea349986eabea8eabcf7125b6ef78c0ac455e7ccb64535dc352266e2039a346630a292b5ea203171790554b7d53cf2aaefc9e7efcda2e6a22bc0f"
+    },
+    "blockBodySize": 1094,
+    "blockBodyHash": "4e23f6c0949fe0fc6264ff3ee56469dc785584994e85cf67dd3a02470a43e54a",
+    "operationalCert": {
+      "hotVKey": "9cc8a38b7d55ee4f0fa722d323a771dcd19c2d7d619cc89a943db107cb938782",
+      "sequenceNumber": "0",
+      "kesPeriod": "0",
+      "signature": "e676a58e94914ce83afe60144ccff790df3f5fe6d5df435346b102f4d0d9401f8f4f875fc97f72342e480af68f95a64f317776fbe45c0a0f53074da7cf17f20d"
+    },
+    "versionInfo": {
+      "highestSupportedMajorVersion": 12,
+      "softwareTag": 0
+    },
+    "blockBodyContainsLeiosCert": false,
+    "ebReferencesAnnouncement": null,
+    "bodySignature": "8d26189ac1a89126a08cd0b77ecb0c58687705b7e4fb7c025c53681da35842d65ea0140f923f6d3a8e40d3b8483482f44b41e935d44bb7f8efc737dfd6513002fa59652797078ab01eadd0d9b7b3ec762dddd286ba92963976f0ccc43283ecc62a0d16400ab0f59abef6bc30ca17bc26aa2317f19f92c44559cfa235b1d5708a06817fec72b9749b43faf6c9c7fcad5b11ccc2d65ddab97d8be539b239c33aa9e341a692afdf6f7caa85c2a111cb9a569fec20d702fd2c86b6c477167e577e1161dc0bfec5ae640eae271cd706b927dadf2cc944a9563f5e7c7804492b930c98a2f652729952c01c54e47220d15a84941368418294debee405b5abab4353ee62c4bd20438a577d0959abd2fbabc2df2a9e61fa937168b0b6701ca86aa3029c88b09f13247d81beb3bc8ed0d1eb77e6f6bf8e196654c94feda06efa24d12a7b23cf901b5fbb8a57fdece35795186516eacbfe525756039cda136030db01d41cb10f14666fd5660d386fbcab8b1fb3d03e11450a2a86f2088a3fb1e3721ada212a89ce47e5830830bbb66b8b72e2288bcb789f8f6adc3c6d0ba323c4c42f74e99aaa02653d5282de55643bfc1f933a3c77bf7efe8df7f1fc4f781ca2a1ab13196a"
+  },
+  "parent": {
+    "bodyId": "914ea90f82077f0c4f4837ae078c16f733085bd918ecc367ff5a717846c7b4f4",
+    "bodyHex": "a500d9010281825820a8daffe596fc279c117a62a551cb63288b53c2fe65c09aab841c00053dfb82f800018182581d607560faf35567c7ed7316b3be7d4cd163f77958a756b4fa5e407c882a821a04da253da1581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82efa146744f4b454e411949a8021a00031a2117d901028183a200d9010282825820e51a3fe816c3158ae8528acda5cec14607bffaec7a177b71c26c7ba101cdfff001825820eb0eef9c0390a671e7d51665852f590a5b9c9b87f1a5cb80f54aa177494338b0010182a300583910c323b9545afa6826b4121c048634ec168d78fa6f2349198169ff76f7cf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba401821a004c4b40a1581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82efa146744f4b454e411903ec028201d818590155d8799fd8799f581ccf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4ffd8799fd8799fd8799f581c0016af77082c347c4dae6b86f174a032b5e8b5f12b44d19117f9dee7ffd8799fd8799fd8799f581ccf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4ffffffffd87a80ff1a002dc6c01a001e848058200022cda6cddd4bc7be684ff49a0f1689881c8ba81df7563a92585f6fb65e4adf9f9f581c35f429541437c1aba0c170012f6e75eddf36e8c30b326f334961b347d87b9f9f9fd8799f581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef46744f4b454e41ff1903ecffff9f9fd8799f581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef46744f4b454e42ff1903e8ffffffff9f581cf1adb1071341d478389f65d27354e4c4f960f9566c3007e0129f6483d87980ffffd87980ff825839000016af77082c347c4dae6b86f174a032b5e8b5f12b44d19117f9dee7cf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4821a00126a10a1581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82efa246744f4b454e411a0002de0b46744f4b454e42190bb7a100d901028182582059d214dff96da1c7903fab815ffe6f2f3395792656e58f1a4107e8aa68155b7e58400277dc7b6f5877621630dfcd9d4d3f5713bc7214924d058b393966fbe6970ac2dfce06fdec3847476fc03fb84f3da45c1018c76e3196e8849d187dff6b454c05f612d9010282825820e51a3fe816c3158ae8528acda5cec14607bffaec7a177b71c26c7ba101cdfff001825820eb0eef9c0390a671e7d51665852f590a5b9c9b87f1a5cb80f54aa177494338b001",
+    "bodyKeys": [
+      0,
+      1,
+      2,
+      23,
+      18
+    ],
+    "inputs": [
+      {
+        "transactionId": "a8daffe596fc279c117a62a551cb63288b53c2fe65c09aab841c00053dfb82f8",
+        "index": "0"
+      }
+    ],
+    "outputs": [
+      {
+        "address": {
+          "kind": "enterprise",
+          "addressType": 6,
+          "networkId": 0,
+          "paymentCred": {
+            "type": "0",
+            "hash": "7560faf35567c7ed7316b3be7d4cd163f77958a756b4fa5e407c882a"
+          }
+        },
+        "amount": {
+          "coin": "81405245",
+          "multiasset": [
+            [
+              "8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef",
+              [
+                [
+                  "744f4b454e41",
+                  "18856"
+                ]
+              ]
+            ]
+          ]
+        }
+      }
+    ],
+    "vkeyWitnesses": [
+      {
+        "vkey": "633e181632610cfee84cd947925cd71e1eeaa49e64c1ee1119931c2577522afe",
+        "signature": "18c6139c39c7cb55d4b8c394b78a07c34a9dec6bc085e4c23804794e3ead167b8e66ee0a45dc05244e6e71f52b12d19886ee4d4902f44b6522924e3f0ec2c10b"
+      }
+    ]
+  },
+  "child": {
+    "bodyId": "3d9a50ccfed9e0c13581fd758f9752cd095a3f7503fd8ac7d7436f3d39650745",
+    "bodyHex": "a200d9010282825820e51a3fe816c3158ae8528acda5cec14607bffaec7a177b71c26c7ba101cdfff001825820eb0eef9c0390a671e7d51665852f590a5b9c9b87f1a5cb80f54aa177494338b0010182a300583910c323b9545afa6826b4121c048634ec168d78fa6f2349198169ff76f7cf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba401821a004c4b40a1581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82efa146744f4b454e411903ec028201d818590155d8799fd8799f581ccf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4ffd8799fd8799fd8799f581c0016af77082c347c4dae6b86f174a032b5e8b5f12b44d19117f9dee7ffd8799fd8799fd8799f581ccf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4ffffffffd87a80ff1a002dc6c01a001e848058200022cda6cddd4bc7be684ff49a0f1689881c8ba81df7563a92585f6fb65e4adf9f9f581c35f429541437c1aba0c170012f6e75eddf36e8c30b326f334961b347d87b9f9f9fd8799f581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef46744f4b454e41ff1903ecffff9f9fd8799f581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef46744f4b454e42ff1903e8ffffffff9f581cf1adb1071341d478389f65d27354e4c4f960f9566c3007e0129f6483d87980ffffd87980ff825839000016af77082c347c4dae6b86f174a032b5e8b5f12b44d19117f9dee7cf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4821a00126a10a1581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82efa246744f4b454e411a0002de0b46744f4b454e42190bb7",
+    "bodyKeys": [
+      0,
+      1
+    ],
+    "inputs": [
+      {
+        "transactionId": "e51a3fe816c3158ae8528acda5cec14607bffaec7a177b71c26c7ba101cdfff0",
+        "index": "1"
+      },
+      {
+        "transactionId": "eb0eef9c0390a671e7d51665852f590a5b9c9b87f1a5cb80f54aa177494338b0",
+        "index": "1"
+      }
+    ],
+    "outputs": [
+      {
+        "address": {
+          "kind": "base",
+          "addressType": 1,
+          "networkId": 0,
+          "paymentCred": {
+            "type": "1",
+            "hash": "c323b9545afa6826b4121c048634ec168d78fa6f2349198169ff76f7"
+          },
+          "stakeCred": {
+            "type": "0",
+            "hash": "cf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4"
+          }
+        },
+        "amount": {
+          "coin": "5000000",
+          "multiasset": [
+            [
+              "8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef",
+              [
+                [
+                  "744f4b454e41",
+                  "1004"
+                ]
+              ]
+            ]
+          ]
+        },
+        "datum": {
+          "type": "1",
+          "data": "d8799fd8799f581ccf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4ffd8799fd8799fd8799f581c0016af77082c347c4dae6b86f174a032b5e8b5f12b44d19117f9dee7ffd8799fd8799fd8799f581ccf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4ffffffffd87a80ff1a002dc6c01a001e848058200022cda6cddd4bc7be684ff49a0f1689881c8ba81df7563a92585f6fb65e4adf9f9f581c35f429541437c1aba0c170012f6e75eddf36e8c30b326f334961b347d87b9f9f9fd8799f581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef46744f4b454e41ff1903ecffff9f9fd8799f581c8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef46744f4b454e42ff1903e8ffffffff9f581cf1adb1071341d478389f65d27354e4c4f960f9566c3007e0129f6483d87980ffffd87980ff"
+        }
+      },
+      {
+        "address": {
+          "kind": "base",
+          "addressType": 0,
+          "networkId": 0,
+          "paymentCred": {
+            "type": "0",
+            "hash": "0016af77082c347c4dae6b86f174a032b5e8b5f12b44d19117f9dee7"
+          },
+          "stakeCred": {
+            "type": "0",
+            "hash": "cf3e2cc8afc0c17645795c4f482160af31c09fc09cc72c00cc684ba4"
+          }
+        },
+        "amount": {
+          "coin": "1206800",
+          "multiasset": [
+            [
+              "8e0e09195f6444cc1e94c040a14f07fed05f366a5460fc28e02d82ef",
+              [
+                [
+                  "744f4b454e41",
+                  "187915"
+                ],
+                [
+                  "744f4b454e42",
+                  "2999"
+                ]
+              ]
+            ]
+          ]
+        }
+      }
+    ],
+    "vkeyWitnesses": [
+      {
+        "vkey": "59d214dff96da1c7903fab815ffe6f2f3395792656e58f1a4107e8aa68155b7e",
+        "signature": "0277dc7b6f5877621630dfcd9d4d3f5713bc7214924d058b393966fbe6970ac2dfce06fdec3847476fc03fb84f3da45c1018c76e3196e8849d187dff6b454c05"
+      }
+    ]
+  },
+  "fee": "203297",
+  "referenceInputs": [
+    {
+      "transactionId": "e51a3fe816c3158ae8528acda5cec14607bffaec7a177b71c26c7ba101cdfff0",
+      "index": "1"
+    },
+    {
+      "transactionId": "eb0eef9c0390a671e7d51665852f590a5b9c9b87f1a5cb80f54aa177494338b0",
+      "index": "1"
+    }
+  ],
+  "isValid": true,
+  "parentWitnessKeys": [
+    0
+  ],
+  "childWitnessKeys": [
+    0
+  ]
+}

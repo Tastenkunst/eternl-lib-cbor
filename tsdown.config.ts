@@ -1,0 +1,42 @@
+import { defineConfig }       from 'tsdown'
+
+export default defineConfig({
+
+  clean:                      true,
+  dts:                        true,
+  format:                     [ 'esm', 'cjs' ],
+  sourcemap:                  true,
+  target:                     'es2022',
+  entry:                      {
+
+    index:                    'src/index.ts',
+    codec:                    'src/codec.ts',
+    'facts/index':            'src/facts/index.ts',
+    'uplc/index': 'src/uplc/index.ts',
+    'metadata/index': 'src/metadata/index.ts',
+    'lib/index': 'src/lib/index.ts',
+    'lib/reader': 'src/lib/reader.ts',
+    'lib/util': 'src/lib/util.ts',
+    'encode/index': 'src/encode/index.ts',
+    'encode/dijkstra': 'src/encode/dijkstra.ts',
+    'encode/dijkstra-reference': 'src/encode/dijkstra-reference.ts',
+    'encode/conway': 'src/encode/conway.ts',
+    'encode/blocks': 'src/encode/blocks.ts',
+    'encode/types': 'src/encode/types.ts',
+    'decode/index': 'src/decode/index.ts',
+    'decode/dijkstra': 'src/decode/dijkstra.ts',
+    'decode-buffer/dijkstra': 'src/decode-buffer/dijkstra.ts',
+    'decode/script': 'src/decode/script.ts',
+    'decode/types': 'src/decode/types.ts',
+    'decode-buffer/index': 'src/decode-buffer/index.ts',
+    'decode-buffer/types': 'src/decode-buffer/types.ts',
+    'decode-buffer/blocks': 'src/decode-buffer/blocks.ts',
+    'validate/index': 'src/validate/index.ts',
+    'validate/dijkstra': 'src/validate/dijkstra.ts',
+    'validate/dijkstra-reference': 'src/validate/dijkstra-reference.ts',
+    'validate/conway': 'src/validate/conway.ts',
+    'validate/types': 'src/validate/types.ts',
+    'convert/index': 'src/convert/index.ts',
+  },
+  outDir:                     'dist',
+})

@@ -1,0 +1,22 @@
+{
+  "network": "preview",
+  "relay": "preview-node.play.dev.cardano.org:3001",
+  "captured": "2026-11-10",
+  "block": {
+    "height": 4821137,
+    "slot": 127055999,
+    "hash": "e5a2152e974d69023be7e7bb8e96141e65d28c2473836285ef06f4575833cb87",
+    "parent": "b4b16ce835510827f08bf98a116860e110a41b879236957810bb539ad1a80c4d",
+    "era": 7,
+    "transactions": 9,
+    "bytes": 25971,
+    "sha256": "b931f3b30c0181974d37f4608d8058c1e092c633de7b59e7cec1fa9917480a58"
+  },
+  "transactionIndex": 7,
+  "transactionHash": "ede279c9cf7f9d4bb909f03ae06af5afedada6aaa9ca305c2cd6df3a4fd179e5",
+  "transactionBytes": 16384,
+  "sha256": "6ac2bcb5b830fcadd4f74d0fbf43a22e93b0989806d7da6c13623b6c9a49002c",
+  "metadataLabel": 1,
+  "listDepth": 16053,
+  "leafInteger": 0
+}

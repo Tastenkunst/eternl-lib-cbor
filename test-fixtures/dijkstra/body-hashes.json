@@ -1,0 +1,5 @@
+{
+  "parent": "1fe042659e6c74d94b4ee3837f46e12db2840ec19ada7a5915e57e085448cfbb",
+  "child": "f9d53c923b7cb1e792e2651f1354134e525c791f8657cd93a1fa959d079c6151",
+  "method": "Python hashlib.blake2b(digest_size=32) over original body slices; not full transaction bytes."
+}

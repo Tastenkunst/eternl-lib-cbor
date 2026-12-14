@@ -1,0 +1,22 @@
+{
+  "network": "preprod",
+  "relay": "preprod-node.play.dev.cardano.org:3001",
+  "captured": "2026-11-10",
+  "block": {
+    "height": 5183974,
+    "slot": 133883340,
+    "hash": "bac1660208e7a8f63fc7caf97cfefcd3066a517d3ca4d971e1b316d1e43708e5",
+    "parent": "0581b5b8d6aba5ff6f54281855dbd8b9181c5c8fea066cef1d76bb013ef2ab14",
+    "era": 7,
+    "transactions": 23,
+    "bytes": 44432,
+    "sha256": "ca0feb0e4ee2169c4d1baea466b1f128c50b81dab6cb50f9e874cf277a5f6710"
+  },
+  "transactionIndex": 3,
+  "transactionHash": "f90dce5765108da976abdbb9fc618f9a6ffd9fa4d93b2f288eed1808545424c9",
+  "transactionBytes": 16383,
+  "sha256": "d5fb2374d5fc26cee4f6999fff111def0da373084bcd564f366c96b2b2e2c0f7",
+  "allOfDepth": 5383,
+  "keyHash": "ba386209c0f81f9570b6feb45cedc2649144440157677c720bfd314a",
+  "scriptHash": "ff3efca65569f6b0b868a3d34abdb1ad8eccf745e0da71fa94fb4f18"
+}

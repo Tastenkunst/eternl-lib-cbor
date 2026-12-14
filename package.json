@@ -1,0 +1,192 @@
+{
+  "name": "@eternl/cbor",
+  "version": "0.70.0",
+  "description": "CBOR primitives, Cardano encoders/decoders and a limited UPLC/Flat codec for script inspection and parameters",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tastenkunst/eternl-lib-cbor.git"
+  },
+  "homepage": "https://github.com/Tastenkunst/eternl-lib-cbor#readme",
+  "bugs": "https://github.com/Tastenkunst/eternl-lib-cbor/issues",
+  "packageManager": "pnpm@10.29.3",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    "./facts": {
+      "types": "./dist/facts/index.d.mts",
+      "import": "./dist/facts/index.mjs",
+      "require": "./dist/facts/index.cjs"
+    },
+    "./uplc": {
+      "types": "./dist/uplc/index.d.mts",
+      "import": "./dist/uplc/index.mjs",
+      "require": "./dist/uplc/index.cjs"
+    },
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./metadata": {
+      "types": "./dist/metadata/index.d.mts",
+      "import": "./dist/metadata/index.mjs",
+      "require": "./dist/metadata/index.cjs"
+    },
+    "./codec": {
+      "types": "./dist/codec.d.mts",
+      "import": "./dist/codec.mjs",
+      "require": "./dist/codec.cjs"
+    },
+    "./lib": {
+      "types": "./dist/lib/index.d.mts",
+      "import": "./dist/lib/index.mjs",
+      "require": "./dist/lib/index.cjs"
+    },
+    "./lib/reader": {
+      "types": "./dist/lib/reader.d.mts",
+      "import": "./dist/lib/reader.mjs",
+      "require": "./dist/lib/reader.cjs"
+    },
+    "./lib/util": {
+      "types": "./dist/lib/util.d.mts",
+      "import": "./dist/lib/util.mjs",
+      "require": "./dist/lib/util.cjs"
+    },
+    "./encode": {
+      "types": "./dist/encode/index.d.mts",
+      "import": "./dist/encode/index.mjs",
+      "require": "./dist/encode/index.cjs"
+    },
+    "./encode/types": {
+      "types": "./dist/encode/types.d.mts",
+      "import": "./dist/encode/types.mjs",
+      "require": "./dist/encode/types.cjs"
+    },
+    "./decode": {
+      "types": "./dist/decode/index.d.mts",
+      "import": "./dist/decode/index.mjs",
+      "require": "./dist/decode/index.cjs"
+    },
+    "./decode/script": {
+      "types": "./dist/decode/script.d.mts",
+      "import": "./dist/decode/script.mjs",
+      "require": "./dist/decode/script.cjs"
+    },
+    "./decode/types": {
+      "types": "./dist/decode/types.d.mts",
+      "import": "./dist/decode/types.mjs",
+      "require": "./dist/decode/types.cjs"
+    },
+    "./decode-buffer": {
+      "types": "./dist/decode-buffer/index.d.mts",
+      "import": "./dist/decode-buffer/index.mjs",
+      "require": "./dist/decode-buffer/index.cjs"
+    },
+    "./decode-buffer/types": {
+      "types": "./dist/decode-buffer/types.d.mts",
+      "import": "./dist/decode-buffer/types.mjs",
+      "require": "./dist/decode-buffer/types.cjs"
+    },
+    "./decode-buffer/blocks": {
+      "types": "./dist/decode-buffer/blocks.d.mts",
+      "import": "./dist/decode-buffer/blocks.mjs",
+      "require": "./dist/decode-buffer/blocks.cjs"
+    },
+    "./validate": {
+      "types": "./dist/validate/index.d.mts",
+      "import": "./dist/validate/index.mjs",
+      "require": "./dist/validate/index.cjs"
+    },
+    "./validate/types": {
+      "types": "./dist/validate/types.d.mts",
+      "import": "./dist/validate/types.mjs",
+      "require": "./dist/validate/types.cjs"
+    },
+    "./convert": {
+      "types": "./dist/convert/index.d.mts",
+      "import": "./dist/convert/index.mjs",
+      "require": "./dist/convert/index.cjs"
+    },
+    "./decode/dijkstra": {
+      "types": "./dist/decode/dijkstra.d.mts",
+      "import": "./dist/decode/dijkstra.mjs",
+      "require": "./dist/decode/dijkstra.cjs"
+    },
+    "./decode-buffer/dijkstra": {
+      "types": "./dist/decode-buffer/dijkstra.d.mts",
+      "import": "./dist/decode-buffer/dijkstra.mjs",
+      "require": "./dist/decode-buffer/dijkstra.cjs"
+    },
+    "./encode/dijkstra": {
+      "types": "./dist/encode/dijkstra.d.mts",
+      "import": "./dist/encode/dijkstra.mjs",
+      "require": "./dist/encode/dijkstra.cjs"
+    },
+    "./validate/dijkstra": {
+      "types": "./dist/validate/dijkstra.d.mts",
+      "import": "./dist/validate/dijkstra.mjs",
+      "require": "./dist/validate/dijkstra.cjs"
+    },
+    "./validate/dijkstra-reference": {
+      "types": "./dist/validate/dijkstra-reference.d.mts",
+      "import": "./dist/validate/dijkstra-reference.mjs",
+      "require": "./dist/validate/dijkstra-reference.cjs"
+    },
+    "./validate/conway": {
+      "types": "./dist/validate/conway.d.mts",
+      "import": "./dist/validate/conway.mjs",
+      "require": "./dist/validate/conway.cjs"
+    },
+    "./encode/dijkstra-reference": {
+      "types": "./dist/encode/dijkstra-reference.d.mts",
+      "import": "./dist/encode/dijkstra-reference.mjs",
+      "require": "./dist/encode/dijkstra-reference.cjs"
+    },
+    "./encode/conway": {
+      "types": "./dist/encode/conway.d.mts",
+      "import": "./dist/encode/conway.mjs",
+      "require": "./dist/encode/conway.cjs"
+    },
+    "./encode/blocks": {
+      "types": "./dist/encode/blocks.d.mts",
+      "import": "./dist/encode/blocks.mjs",
+      "require": "./dist/encode/blocks.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "spec",
+    "LICENSE",
+    "NOTICE",
+    "llms.txt"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:package": "node scripts/test-package.mjs",
+    "llms:generate": "node scripts/generate-llms.mjs",
+    "llms:check": "node scripts/generate-llms.mjs --check",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "dependencies": {
+    "@eternl/big": "0.70.0",
+    "@eternl/primitives": "0.70.0",
+    "@eternl/tools": "0.70.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@types/node": "26.6.11",
+    "tsdown": "0.23.8",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
