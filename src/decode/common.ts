@@ -11,6 +11,17 @@ import {
   updateEncodingInfo,
 }                             from '../lib'
 
+// Governance action map keys use the shortest whole-byte uint16 suffix.
+export const govActionIndexHex = (index: number): string => {
+
+  if (!Number.isInteger(index) || index < 0 || index > 0xffff) {
+
+    throw new RangeError('Governance action index must fit uint16')
+  }
+
+  return index.toString(16).padStart(index < 0x100 ? 2 : 4, '0')
+}
+
 export const attachBytes      = <T>(
   target:                     T,
   source:                     unknown

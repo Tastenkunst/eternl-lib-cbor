@@ -216,6 +216,7 @@ import {
   attachBytes,
   decodeArray,
   decodeMapArray,
+  govActionIndexHex,
 }                             from './common'
 import {
   decodeNativeScriptTree,
@@ -1246,7 +1247,7 @@ export const toGovActionId    = (
   govActionId:                GovActionId
 ): GovActionIdHash =>{
 
-  return govActionId.transactionId + (govActionId.govActionIndex).toNumber().toString(16).padStart(2, '0')
+  return govActionId.transactionId + govActionIndexHex(govActionId.govActionIndex.toNumber())
 }
 
 // parameter_change_action = (0, gov_action_id/ nil, protocol_param_update, guardrails_script_hash/ nil)

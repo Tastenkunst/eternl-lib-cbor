@@ -7,6 +7,7 @@ import {
   attachBytes,
   decodeArray,
   decodeMapArray,
+  govActionIndexHex,
 }                             from '../decode/common'
 import {
   decodeNativeScriptTree,
@@ -1232,8 +1233,7 @@ export const toGovActionId    = (
   govActionId:                GovActionId
 ): GovActionIdHash =>{
 
-  const index                 = govActionId.govActionIndex.toNumber()
-  const indexHex              = index.toString(16).padStart(index < 0x100 ? 2 : 4, '0')
+  const indexHex              = govActionIndexHex(govActionId.govActionIndex.toNumber())
   const indexBytes            = Buffer.from(indexHex, 'hex')
 
   return Buffer.concat([govActionId.transactionId as unknown as Buffer, indexBytes]) as GovActionIdHash
