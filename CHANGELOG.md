@@ -2,6 +2,14 @@
 
 This history summarizes CBOR releases. Earlier npm versions retain their original terms.
 
+## 0.71.1
+
+### Patch Changes
+
+- Update the tools dependency to 0.71.1 so consumers use the same release of the shared helpers.
+- Updated dependencies
+  - @eternl/tools@0.71.1
+
 ## 0.71.0
 
 ### Minor Changes
