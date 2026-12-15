@@ -1,3 +1,4 @@
+import assert                 from 'node:assert/strict'
 import { createHash }         from 'node:crypto'
 
 import { readFileSync }       from 'node:fs'
@@ -13,6 +14,7 @@ import {
   extractTransactionFacts,
 }                             from '../facts'
 import {
+  type CborArray,
   decodeCbor,
   encodeCborBuffer,
   encodeTransactionHash,
@@ -39,21 +41,37 @@ const shapes                  = [
   { name: 'map value', prefix: 'a100', suffix: '', field: 'map', index: 1 },
 ] as const
 
+type NestedData               = strings.TransactionMetadatum | buffers.TransactionMetadatum
+                              | strings.PlutusData | buffers.PlutusData
+
 // Iterative assertions avoid making the test runner recurse through the tree.
-const descend                 = (root: any, field: string, index: number, count: number): any => {
+const descend                 = (root: NestedData, field: 'map' | 'list', index: 0 | 1, count: number) => {
 
   let value                   = root
 
   for (let n = 0; n < count; n++) {
 
-    const items               = value[field]
+    if (field === 'map') {
 
-    if (!items || items.length !== 1) throw new Error(`Incorrect ${field} at depth ${n}`)
+      assert(value.type === 'map' && value.map.length === 1, `Incorrect map at depth ${n}`)
+      value                   = value.map[0]![index]
+    }
 
-    value                     = field === 'map' ? items[0][index] : items[index]
+    else {
+
+      assert(value.type === 'list' && value.list.length === 1, `Incorrect list at depth ${n}`)
+      value                   = value.list[0]!
+    }
   }
 
   return value
+}
+
+const integerValue            = (datum: NestedData) => {
+
+  assert(datum.type === 'integer')
+
+  return datum.value.toNumber()
 }
 
 for (const [name, codec] of [['buffer', buffers], ['string', strings]] as const) {
@@ -69,7 +87,7 @@ for (const [name, codec] of [['buffer', buffers], ['string', strings]] as const)
 
       expect(metadata).toHaveLength(1)
       expect(metadata[0]![0].toNumber()).toBe(manifest.metadataLabel)
-      expect(descend(metadata[0]![1], 'list', 0, manifest.listDepth).value.toNumber()).toBe(manifest.leafInteger)
+      expect(integerValue(descend(metadata[0]![1], 'list', 0, manifest.listDepth))).toBe(manifest.leafInteger)
 
       if (trackPositions) {
 
@@ -80,7 +98,7 @@ for (const [name, codec] of [['buffer', buffers], ['string', strings]] as const)
 
       expect(stripAttachedBytes(tx)).toBe(tx)
       expect(tx.body.bytes).toBeUndefined()
-      expect(descend(metadata[0]![1], 'list', 0, manifest.listDepth).value.toNumber()).toBe(0)
+      expect(integerValue(descend(metadata[0]![1], 'list', 0, manifest.listDepth))).toBe(0)
     }
   })
 
@@ -96,7 +114,7 @@ for (const [name, codec] of [['buffer', buffers], ['string', strings]] as const)
         const leaf            = descend(value, shape.field, shape.index, depth)
         const metadata        = codec.decodeTransactionCbor(`84a3008001800200a0f5a101${hex}`, { trackPositions })!.auxiliaryData!.metadata![0]![1]
 
-        expect(leaf.type).toBe('bytes')
+        assert(leaf.type === 'bytes')
         expect(Buffer.isBuffer(leaf.bytes) ? leaf.bytes.toString('hex') : leaf.bytes.toString()).toBe(keyHash)
         expect(descend(metadata, shape.field, shape.index, depth).type).toBe('bytes')
         if (trackPositions) expect((value as { bytes: Buffer }).bytes.equals(Buffer.from(hex, 'hex'))).toBe(true)
@@ -110,16 +128,18 @@ for (const [name, codec] of [['buffer', buffers], ['string', strings]] as const)
 
       const hex               = prefix.repeat(depth) + 'c35f41aa41bbff'
       const value             = codec.decodePlutusData(decodeCbor(hex, { trackPositions: true }) as EncodedPlutusData)
-      let current: any        = value
+      let current             = value
 
       for (let n = 0; n < depth; n++) {
 
-        if (current.tag.toNumber() !== tag || current.constructor.toNumber() !== constructor) throw new Error(`Incorrect constructor at ${n}`)
+        assert(current.type === 'constr' && current.tag.toNumber() === tag && current.constructor.toNumber() === constructor,
+          `Incorrect constructor at depth ${n}`)
 
-        current               = current.fields[0]
+        current               = current.fields[0]!
       }
 
-      expect(current.tag.toNumber()).toBe(3)
+      assert(current.type === 'bytes')
+      expect(current.tag?.toNumber()).toBe(3)
       expect(current.chunkSizes).toEqual([1, 1])
       expect(Buffer.isBuffer(current.bytes) ? current.bytes.toString('hex') : current.bytes.toString()).toBe('aabb')
       expect((value as { bytes: Buffer }).bytes.equals(Buffer.from(hex, 'hex'))).toBe(true)
@@ -129,17 +149,27 @@ for (const [name, codec] of [['buffer', buffers], ['string', strings]] as const)
   it(`${name}: preserves duplicate map keys, order and non-minimal encodings`, () => {
 
     const hex                 = 'bf18019f1818ff180142aabbff'
-    const value: any          = codec.decodePlutusData(decodeCbor(hex, { trackPositions: true }) as EncodedPlutusData)
-    const metadata: any       = codec.decodeTransactionCbor(`84a3008001800200a0f5a101${hex}`)!.auxiliaryData!.metadata![0]![1]
+    const value               = codec.decodePlutusData(decodeCbor(hex, { trackPositions: true }) as EncodedPlutusData)
+    const metadata            = codec.decodeTransactionCbor(`84a3008001800200a0f5a101${hex}`)!.auxiliaryData!.metadata![0]![1]
 
     for (const result of [value, metadata]) {
 
-      expect(result.map.map(([k]: any[]) => k.value.toNumber())).toEqual([1, 1])
-      expect(result.map[0][0].bytes.toString('hex')).toBe('1801')
-      expect(result.map[0][1].list[0].bytes.toString('hex')).toBe('1818')
-      expect(result.map[0][1].list.encoding).toBe('indefinite')
-      expect(result.map.encoding).toBe('indefinite')
-      expect(result.bytes.toString('hex')).toBe(hex)
+      assert(result.type === 'map')
+
+      const map: CborArray<[NestedData, NestedData]> = result.map
+      const [key, item]       = map[0]!
+
+      assert(key.type === 'integer' && item.type === 'list')
+
+      const list: CborArray<NestedData> = item.list
+
+      assert(list[0]?.type === 'integer')
+      expect(map.map(([k]) => integerValue(k))).toEqual([1, 1])
+      expect(key.bytes?.toString('hex')).toBe('1801')
+      expect(list[0].bytes?.toString('hex')).toBe('1818')
+      expect(list.encoding).toBe('indefinite')
+      expect(map.encoding).toBe('indefinite')
+      expect(result.bytes?.toString('hex')).toBe(hex)
     }
   })
 
@@ -176,8 +206,9 @@ it('decodes deeply nested metadata through the public metadata utility with its 
 
   const decoded               = decodeMetadataHex('81'.repeat(depth) + '00')
 
-  expect(descend(decoded, 'list', 0, depth).value.toNumber()).toBe(0)
-  expect(Object.keys((decoded as any).list)).toEqual(['0'])
+  assert(decoded.type === 'list')
+  expect(integerValue(descend(decoded, 'list', 0, depth))).toBe(0)
+  expect(Object.keys(decoded.list)).toEqual(['0'])
   expect(() => decodeMetadataHex('81'.repeat(depth) + '5841' + '00'.repeat(65))).toThrow('max 64 bytes')
 })
 

@@ -23,6 +23,7 @@ import {
   decodeCbor,
   encodeCborBuffer,
   encodeTransactionHash,
+  isCborByteString,
   isCborNumber,
 }                             from '../lib'
 import { readCborArrayItems } from '../lib/reader'
@@ -38,7 +39,7 @@ const fixture                 = (name: string) =>
 const source                  = fixture('semantic-coverage')
 const chunked                 = fixture('chunked-semantic')
 // Ignore encoding caches only; compare every semantic field to the independent specimen.
-const semantic                = (value: any): any => {
+const semantic                = (value: unknown): unknown => {
 
   if (Buffer.isBuffer(value)) return value.toString('hex')
 
@@ -55,7 +56,7 @@ const semantic                = (value: any): any => {
           ([key, item]) =>
             item !== undefined &&
             !['encoding', 'isMap', 'keyOrder', 'additionalInfo', 'tupleEncoding', 'govActionIdEncoding', 'urlAdditionalInfo', 'hashAdditionalInfo', 'hashByteChunks', 'byteAdditionalInfo', 'networkIdAdditionalInfo', 'tagAdditionalInfo', 'chunkEncoding', 'chunkSizes', 'chunkAdditionalInfo', 'keyEncoding', 'valueEncoding'].includes(key) &&
-            (key !== 'bytes' || value.type === 'bytes'),
+            (key !== 'bytes' || ('type' in value && value.type === 'bytes')),
         )
         .map(([key, item]) => [key, semantic(item)]),
     )
@@ -164,15 +165,20 @@ describe('Dijkstra chunked byte and text representations', () => {
   it('keeps definite buffers and single chunks as views', () => {
 
     const definite            = decodeCbor('581c' + '11'.repeat(28)) as Buffer
-    const single              = decodeCbor('5f581c' + '11'.repeat(28) + 'ff') as any
-    expect(buffers.decodeHashNoNull(definite)).toBe(definite)
+    const single              = decodeCbor('5f581c' + '11'.repeat(28) + 'ff')
+
+    if (!isCborByteString(single) || !single.chunks[0]) { throw new Error('Expected a chunked byte string') }
+
+    const chunk               = single.chunks[0]
     const preserved           = buffers.decodeHashNoNull(single)
+
+    expect(buffers.decodeHashNoNull(definite)).toBe(definite)
     // A separate view carries outer chunk metadata without mutating the raw
     // tree's definite child. Its payload remains zero-copy.
-    expect(preserved.buffer).toBe(single.chunks[0].buffer)
-    expect(preserved.byteOffset).toBe(single.chunks[0].byteOffset)
-    expect(preserved.length).toBe(single.chunks[0].length)
-    expect(single.chunks[0].byteChunks).toBeUndefined()
+    expect(preserved.buffer).toBe(chunk.buffer)
+    expect(preserved.byteOffset).toBe(chunk.byteOffset)
+    expect(preserved.length).toBe(chunk.length)
+    expect(chunk.byteChunks).toBeUndefined()
     expect(buffers.decodeHashNoNull(decodeCbor('5fff') as never).equals(Buffer.alloc(0))).toBe(true)
     expect(strings.decodeHashNoNull(decodeCbor('5fff') as never).toString()).toBe('')
   })

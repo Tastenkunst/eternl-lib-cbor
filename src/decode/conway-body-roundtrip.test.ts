@@ -21,7 +21,7 @@ for (const [model, codec] of [['string', strings], ['buffer', buffers]] as const
     it(`${model} preserves certificate discriminators, credential/DRep heads and edits (${trackPositions})`, () => {
 
       const cert              = `9f18099802180059001c${hash28}9802180159001c${hash28}ff`
-      const encoded           = decodeCbor(cert, { trackPositions }) as any
+      const encoded           = decodeCbor(cert, { trackPositions }) as encoders.EncodedCertificate
       const decoded           = codec.decodeCertificate(encoded)
 
       expect(decoded.type).toBe(encoded[0])

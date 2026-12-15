@@ -6,6 +6,7 @@ import {
 
 import { createVKeyWitness }  from '../decode'
 import {
+  type CborArray,
   decodeCbor,
   getCborBytes,
 }                             from './index'
@@ -24,10 +25,10 @@ describe('byte-preserving witness merge', () => {
     '9fb803008001800200a0f6ff',
   ])('preserves the original body and surrounding tuple: %s', (hex) => {
 
-    const original            = decodeCbor(hex, { trackPositions: true }) as any[]
+    const original            = decodeCbor(hex, { trackPositions: true }) as CborArray
     const witness             = createVKeyWitness('11'.repeat(32) as never, '22'.repeat(64) as never)
     const merged              = mergeTransactionWitnessSetIntoTransactionCbor(hex, { vKeyWitness: [witness] })
-    const decoded             = decodeCbor(merged, { trackPositions: true }) as any[]
+    const decoded             = decodeCbor(merged, { trackPositions: true }) as CborArray
 
     expect(getCborBytes(decoded[0], 'body')).toEqual(getCborBytes(original[0], 'body'))
     expect(merged.slice(0, 2)).toBe(hex.slice(0, 2))

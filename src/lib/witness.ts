@@ -388,7 +388,7 @@ export const mergeTransactionWitnessSetIntoTransactionCbor = (
 //
 //   if (mergedVKeys.length > 0) {
 //
-//     mergedWitnessSet.vKeyWitness = mergedVKeys as any
+//     mergedWitnessSet.vKeyWitness = mergedVKeys
 //
 //   } else {
 //

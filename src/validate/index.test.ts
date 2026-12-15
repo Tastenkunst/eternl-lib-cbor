@@ -10,6 +10,7 @@ import {
   type GovActionIdHash,
   type RewardAccount,
   type TransactionBody,
+  type TransactionMetadataMap,
   type Voter,
   type VotingProcedure,
   createAccountRegistrationDepositCertificate,
@@ -64,6 +65,7 @@ import {
 import {
   type CborArray,
   type CborMap,
+  type CborValue,
   CborHexString,
   CborString,
   cn,
@@ -177,7 +179,7 @@ describe('validate', () => {
   it('validates auxiliary data hash consistency', () => {
 
     const body               = createBaseBody()
-    const metadata           = createCborMap() as any
+    const metadata: TransactionMetadataMap = createCborMap()
 
     metadata.push([ cn(1), createMetadatumText(new CborString('message', false)) ])
 
@@ -208,16 +210,16 @@ describe('validate', () => {
 
   it('validates raw certificate types before decoding typed certificates', () => {
 
-    const body               = createCborMap()
-    const certificates       = createCborArray()
+    const body               = createCborMap<CborValue, CborValue>()
+    const certificates       = createCborArray<CborValue>()
 
-    body.push([ TRANSACTION_BODY_MAP_KEY.INPUTS, createCborArray() ])
-    body.push([ TRANSACTION_BODY_MAP_KEY.OUTPUTS, createCborArray() ])
+    body.push([ TRANSACTION_BODY_MAP_KEY.INPUTS, createCborArray<CborValue>() ])
+    body.push([ TRANSACTION_BODY_MAP_KEY.OUTPUTS, createCborArray<CborValue>() ])
     body.push([ TRANSACTION_BODY_MAP_KEY.FEE, cn(0) ])
     body.push([ TRANSACTION_BODY_MAP_KEY.CERTIFICATES, certificates ])
     certificates.push([ cn(99) ])
 
-    const txCbor             = encodeCbor([ body, createCborMap(), true, null ] as any)
+    const txCbor             = encodeCbor([ body, createCborMap<CborValue, CborValue>(), true, null ])
 
     expect(validateTransactionCertificateTypes(txCbor)).toEqual({
       unknownCertificateTypes: [{
@@ -459,7 +461,7 @@ describe('validate', () => {
   it('rejects transaction bodies encoded as arrays of key-value pairs', () => {
 
     const body               = createBaseBody()
-    const encodedBody        = encodeTransactionBody(body) as unknown as CborArray<any>
+    const encodedBody        = encodeTransactionBody(body) as CborArray
 
     delete encodedBody.isMap
 
@@ -482,7 +484,7 @@ describe('validate', () => {
     const tx                 = createTransaction(body, witnessSet, null)
     const encodedTx          = encodeTransaction(tx)
 
-    delete (encodedTx[1] as CborArray<any>).isMap
+    delete (encodedTx[1] as CborArray).isMap
 
     const errors             = validateTx(Buffer.from(encodeCbor(encodedTx), 'hex'))
 
@@ -1105,7 +1107,7 @@ describe('validate', () => {
     const tx                 = createTransaction(body, createTransactionWitnessSet(), null)
     const encodedTx          = encodeTransaction(tx)
 
-    delete (encodedTx[0] as CborArray<any>).isMap
+    delete (encodedTx[0] as CborArray).isMap
 
     const errors             = validateTx(Buffer.from(encodeCbor(encodedTx), 'hex'))
 

@@ -5,11 +5,15 @@ import {
 }                             from 'vitest'
 
 import {
+  type TransactionInput,
   decodeHash,
   decodeHashNoNull,
   decodeTransactionCbor,
 }                             from './decode'
 import {
+  type EncodedGuards,
+  type EncodedSubTransactions,
+  type EncodedTransaction,
   encodeCborHexTag,
   encodeHash,
   encodeHashNoNull,
@@ -67,6 +71,7 @@ import {
 import {
   type CborArray,
   type CborNumber,
+  type CborValue,
   CborHexString,
   cn,
   decodeCbor,
@@ -90,15 +95,15 @@ describe('cbor', () => {
 
   const createTxCbor         = () => {
 
-    const txBody             = createCborMap()
-    const inputs             = createCborArray()
-    const input              = createCborArray()
-    const outputs            = createCborArray()
-    const output             = createCborArray()
-    const witnessSet         = createCborMap()
-    const vKeyWitnesses      = createCborArray()
-    const vKeyWitness        = createCborArray()
-    const tx                 = createCborArray()
+    const txBody             = createCborMap<CborNumber, CborValue>()
+    const inputs             = createCborArray<CborValue>()
+    const input              = createCborArray<CborValue>()
+    const outputs            = createCborArray<CborValue>()
+    const output             = createCborArray<CborValue>()
+    const witnessSet         = createCborMap<CborNumber, CborValue>()
+    const vKeyWitnesses      = createCborArray<CborValue>()
+    const vKeyWitness        = createCborArray<CborValue>()
+    const tx                 = createCborArray<CborValue>()
 
     input.push(Buffer.alloc(32, 0x01))
     input.push(cn(0))
@@ -121,7 +126,7 @@ describe('cbor', () => {
     tx.push(witnessSet)
     tx.push(null)
 
-    return encodeCborBuffer(tx as any).toString('hex')
+    return encodeCborBuffer(tx).toString('hex')
   }
 
   const createStakeCredential = (
@@ -154,13 +159,16 @@ describe('cbor', () => {
 
   const getEncodedGuards     = (
     body:                     ReturnType<typeof createGuardedBody>,
-    targetEra:                typeof ERA[keyof typeof ERA]
+    targetEra?:               typeof ERA[keyof typeof ERA]
   ) => {
 
-    const encodedBody        = encodeTransactionBody(body, { targetEra })
+    const encodedBody        = encodeTransactionBody(body, targetEra === undefined ? undefined : { targetEra })
     const field              = encodedBody.find(item => item?.[0]?.eq(cn(14)))
+    const guards             = field?.[1] as EncodedGuards
 
-    return field?.[1] as any
+    if (!Array.isArray(guards)) { throw new Error('Expected untagged guards') }
+
+    return guards
   }
 
   it('encodes and decodes primitive cbor values', () => {
@@ -196,9 +204,7 @@ describe('cbor', () => {
 
   it('defaults transaction body guard encoding to Conway form', () => {
 
-    const encodedBody        = encodeTransactionBody(createGuardedBody())
-    const field              = encodedBody.find(item => item?.[0]?.eq(cn(14)))
-    const guards             = field?.[1] as any
+    const guards             = getEncodedGuards(createGuardedBody())
 
     expect(Buffer.isBuffer(guards[0])).toBe(true)
   })
@@ -207,7 +213,8 @@ describe('cbor', () => {
 
     const guards             = getEncodedGuards(createGuardedBody(), ERA.DIJKSTRA)
 
-    expect(Array.isArray(guards[0])).toBe(true)
+    if (!Array.isArray(guards[0])) { throw new Error('Expected a credential tuple') }
+
     expect(guards[0][0].eq(CREDENTIAL_TYPE.KEY)).toBe(true)
   })
 
@@ -445,12 +452,12 @@ describe('cbor', () => {
     const encodedTx          = encodeTransaction(
       createTransaction(body, createTransactionWitnessSet(), null)
     )
-    const encodedSubTransactions = encodedTx[0].find(
-      (item: any) => item?.[0]?.eq?.(cn(23)) === true
-    )?.[1] as any[]
+    const encodedSubTransactions = encodedTx[0].find(item => item?.[0].eq(23))?.[1] as EncodedSubTransactions
 
-    expect(isCborMap(encodedTx[0] as never)).toBe(true)
-    expect(isCborMap(encodedSubTransactions[0][0] as never)).toBe(true)
+    if (!Array.isArray(encodedSubTransactions)) { throw new Error('Expected untagged sub-transactions') }
+
+    expect(isCborMap(encodedTx[0])).toBe(true)
+    expect(isCborMap(encodedSubTransactions[0][0])).toBe(true)
   })
 
   it('defaults isValid to true when encoding conway transactions', () => {
@@ -498,11 +505,9 @@ describe('cbor', () => {
     ]
 
     const encodedTx          = encodeTransaction(createTransaction(body, witnessSet, null))
-    const encodedRedeemers   = encodedTx[1].find(
-      (item: any) => item?.[0]?.eq?.(cn(5)) === true
-    )?.[1]
+    const encodedRedeemers   = encodedTx[1].find(item => item?.[0].eq(5))?.[1]
 
-    expect(isCborMap(encodedRedeemers as never)).toBe(true)
+    expect(isCborMap(encodedRedeemers)).toBe(true)
   })
 
   it('adds vkey witnesses to transaction CBOR without changing redeemer encoding', () => {
@@ -534,21 +539,15 @@ describe('cbor', () => {
       createTransaction(body, witnessSet, null),
       { targetEra: ERA.BABBAGE }
     ))
-    const txBefore           = decodeCbor(txCbor) as any[]
-    const redeemersBefore    = txBefore[1].find(
-      (item: any) => item?.[0]?.eq?.(cn(5)) === true
-    )?.[1]
+    const txBefore           = decodeCbor(txCbor) as EncodedTransaction
+    const redeemersBefore    = txBefore[1].find(item => item?.[0].eq(5))?.[1]
     const mergedCbor         = mergeTransactionWitnessSetIntoTransactionCbor(txCbor, ownedWitnessSet)
-    const txAfter            = decodeCbor(mergedCbor) as any[]
-    const redeemersAfter     = txAfter[1].find(
-      (item: any) => item?.[0]?.eq?.(cn(5)) === true
-    )?.[1]
-    const vKeyWitnesses      = txAfter[1].find(
-      (item: any) => item?.[0]?.eq?.(cn(0)) === true
-    )?.[1]
+    const txAfter            = decodeCbor(mergedCbor) as EncodedTransaction
+    const redeemersAfter     = txAfter[1].find(item => item?.[0].eq(5))?.[1]
+    const vKeyWitnesses      = txAfter[1].find(item => item?.[0].eq(0))?.[1]
 
-    expect(isCborMap(redeemersBefore as never)).toBe(false)
-    expect(isCborMap(redeemersAfter  as never)).toBe(false)
+    expect(isCborMap(redeemersBefore)).toBe(false)
+    expect(isCborMap(redeemersAfter)).toBe(false)
     expect(encodeCbor(redeemersAfter)).toBe(encodeCbor(redeemersBefore))
     expect(encodeCbor(txAfter[0])).toBe(encodeCbor(txBefore[0]))
     expect(vKeyWitnesses).toHaveLength(1)
@@ -563,7 +562,7 @@ describe('cbor', () => {
     )
     const witnessSet         = createTransactionWitnessSet()
     const ownedWitnessSet    = createTransactionWitnessSet()
-    const taggedInputs       = body.inputs as CborArray<any>
+    const taggedInputs: CborArray<TransactionInput> = body.inputs
 
     taggedInputs.tag         = CBOR_TAG.TAG_258
     ownedWitnessSet.vKeyWitness = createCborArray()
@@ -575,12 +574,11 @@ describe('cbor', () => {
       createTransaction(body, witnessSet, null)
     ))
     const mergedCbor         = mergeTransactionWitnessSetIntoTransactionCbor(txCbor, ownedWitnessSet)
-    const txAfter            = decodeCbor(mergedCbor) as any[]
-    const vKeyWitnesses      = txAfter[1].find(
-      (item: any) => item?.[0]?.eq?.(cn(0)) === true
-    )?.[1]
+    const txAfter            = decodeCbor(mergedCbor) as EncodedTransaction
+    const vKeyWitnesses      = txAfter[1].find(item => item?.[0].eq(0))?.[1]
 
-    expect(isCborTag(vKeyWitnesses)).toBe(true)
+    if (!isCborTag(vKeyWitnesses)) { throw new Error('Expected tagged witnesses') }
+
     expect(vKeyWitnesses.tag.eq(CBOR_TAG.TAG_258)).toBe(true)
     expect(vKeyWitnesses.value).toHaveLength(1)
   })
@@ -600,11 +598,9 @@ describe('cbor', () => {
     const encodedTx          = encodeTransaction(
       createTransaction(body, createTransactionWitnessSet(), null)
     )
-    const encodedWithdrawals = encodedTx[0].find(
-      (item: any) => item?.[0]?.eq?.(cn(5)) === true
-    )?.[1]
+    const encodedWithdrawals = encodedTx[0].find(item => item?.[0].eq(5))?.[1]
 
-    expect(isCborMap(encodedWithdrawals as never)).toBe(true)
+    expect(isCborMap(encodedWithdrawals)).toBe(true)
   })
 
   // it('encodes transaction witness sets as CBOR maps', () => {
