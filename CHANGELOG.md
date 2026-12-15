@@ -2,11 +2,20 @@
 
 This history summarizes CBOR releases. Earlier npm versions retain their original terms.
 
-## Unreleased
+## 0.71.0
 
-- Preserve whole-byte uint16 governance action indices in both hex and buffer map keys.
+### Minor Changes
+
 - Type raw CBOR containers, map lookups, Byron payloads and recursive metadata JSON. Callers must narrow decoded values before reading application-specific fields.
+
+### Patch Changes
+
+- Encode governance action indices in the same one or two whole bytes for hex and buffer keys. Reject values outside the uint16 range.
 - Include the changelog in the npm archive so the package index works offline.
+- Updated dependencies
+  - @eternl/big@0.71.0
+  - @eternl/primitives@0.71.0
+  - @eternl/tools@0.71.0
 
 ## 0.70.1
 
