@@ -2,6 +2,19 @@
 
 This history summarizes CBOR releases. Earlier npm versions retain their original terms.
 
+## 0.73.0
+
+### Minor Changes
+
+- Update the internal library dependencies for the 0.73.0 release.
+
+### Patch Changes
+
+- Updated dependencies
+  - @eternl/big@0.73.0
+  - @eternl/primitives@0.73.0
+  - @eternl/tools@0.73.0
+
 ## 0.72.0
 
 ### Minor Changes
