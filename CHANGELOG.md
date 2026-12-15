@@ -2,6 +2,10 @@
 
 This history summarizes CBOR releases. Earlier npm versions retain their original terms.
 
+## Unreleased
+
+- Include the changelog in the npm archive so the package index works offline.
+
 ## 0.70.1
 
 ### Patch Changes

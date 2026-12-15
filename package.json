@@ -162,6 +162,7 @@
     "spec",
     "LICENSE",
     "NOTICE",
+    "CHANGELOG.md",
     "llms.txt"
   ],
   "scripts": {

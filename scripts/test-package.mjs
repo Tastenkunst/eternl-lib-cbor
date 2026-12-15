@@ -1,6 +1,6 @@
 import assert                 from 'node:assert/strict'
 import { execFileSync }       from 'node:child_process'
-import { copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, symlink, writeFile } from 'node:fs/promises'
+import { access, copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir }             from 'node:os'
 import { join }               from 'node:path'
 
@@ -24,11 +24,19 @@ try {
   const manifest              = await readManifest(packed)
   const entries               = Object.keys(manifest.exports).map(key => manifest.name + key.slice(1))
 
+  const index                 = await readFile(join(packed, 'llms.txt'), 'utf8')
+
+  for (const [, link] of index.matchAll(/\]\((\.\/[^)#]+)(?:#[^)]*)?\)/g)) {
+
+    await access(join(packed, link))
+  }
+
+  assert.deepEqual(await readFile(join(packed, 'CHANGELOG.md')), await readFile('CHANGELOG.md'))
   assert.equal(manifest.name, '@eternl/cbor')
   assert.equal(manifest.publishConfig.access, 'public')
   assert.equal(manifest.license, 'Apache-2.0')
   assert.deepEqual(manifest.dependencies, (await readManifest('.')).dependencies)
-  assert.deepEqual((await readdir(packed)).sort(), [ 'LICENSE', 'NOTICE', 'README.md', 'dist', 'llms.txt', 'package.json', 'spec' ])
+  assert.deepEqual((await readdir(packed)).sort(), [ 'CHANGELOG.md', 'LICENSE', 'NOTICE', 'README.md', 'dist', 'llms.txt', 'package.json', 'spec' ])
 
   for (const file of [ 'LICENSE', 'NOTICE', 'llms.txt', 'spec/README.md', 'spec/LEDGER-LICENSE', 'spec/LEDGER-NOTICE' ]) {
 
@@ -70,6 +78,11 @@ try {
     ...entries.map((name, index) => `import type * as Entry${index} from '${name}'`),
     "import { decodeCbor, encodeCbor } from '@eternl/cbor/codec'",
     "import { encodeTransactionHash } from '@eternl/cbor/lib'",
+    "import { CN0, TRANSACTION_BODY_MAP_KEY } from '@eternl/cbor/encode/types'",
+    "// @ts-expect-error Missing Big declarations must not silently turn CN0 into any.",
+    "const invalidLiteral: string = CN0",
+    "// @ts-expect-error The body map key must retain its CBOR literal type.",
+    "const invalidKey: boolean = TRANSACTION_BODY_MAP_KEY.INPUTS",
     "const hex: string = encodeCbor(decodeCbor('01'))",
     "const hash: string = encodeTransactionHash(Buffer.from(hex, 'hex'))",
   ]
