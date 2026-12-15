@@ -5,8 +5,6 @@ import {
 }                             from 'vitest'
 
 import {
-  type CborMap,
-  type CborNumber,
   cn,
   decodeCbor,
   encodeCborBuffer,
@@ -18,6 +16,7 @@ import {
   encodeConwayLedgerField,
 }                             from './conway'
 import { conwayLedgerOrder }  from './conway-order'
+import { type EncodedMint }   from './types'
 
 const hash                    = 'ab'.repeat(28)
 const address                 = `581d60${hash}`
@@ -76,13 +75,13 @@ describe('explicit Conway ledger representation', () => {
 
   it('retains the actual CborNumber objects, widths and values after sorting', () => {
 
-    const tree                = decodeCbor(mint, { trackPositions: false }) as CborMap
-    const assets              = tree[0]![1] as CborMap
-    const quantity            = assets[0]![1] as CborNumber
+    const tree                = decodeCbor(mint, { trackPositions: false }) as EncodedMint
+    const assets              = tree[0]![1]
+    const quantity            = assets[0]![1]
 
     expect(quantity.additionalInfo).toBe(24)
-    const ordered             = conwayLedgerOrder(tree, 'mint') as CborMap
-    expect(ordered[0]![1][1][1]).toBe(quantity)
+    const ordered             = conwayLedgerOrder(tree, 'mint') as EncodedMint
+    expect(ordered[0]![1][1]![1]).toBe(quantity)
     assets[0]![1]             = cn(24, 26)
     expect(encodeConwayLedgerField(tree, 'mint').toString('hex')).toBe(sortedMint.replace('41ff1801', '41ff1a00000018'))
     expect(quantity.toNumber()).toBe(1)

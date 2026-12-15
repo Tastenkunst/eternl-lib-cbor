@@ -227,7 +227,7 @@ const hasScriptIntegrityData = (
 )
 
 const normalizeRedeemerNumber = (
-  value:                      any
+  value:                      BigSource
 ) => cn(value?.toString?.() ?? value)
 
 const normalizeRedeemers     = (

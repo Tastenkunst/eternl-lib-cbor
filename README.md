@@ -97,6 +97,28 @@ const noCanonicalCip21Errors = validateTxBody(txBodyCbor, {
 })
 ```
 
+## Decoded value types
+
+`CborArray` and `CborMap` default to `CborValue` for their elements, keys and values.
+The codec guards accept `unknown`. Use them when reading untrusted data.
+For a known schema you can specify types such as `CborMap<CborNumber, string>`.
+`getMapValue` accepts a numeric key or its `CborNumber` representation for that map
+and returns `string | undefined`.
+
+`toMetadatumJson` returns `MetadatumJson`, a string, number, list or object with
+recursively typed values. Check the shape before accessing a field.
+
+```ts
+import { decodeMetadataHex, toMetadatumJson } from '@eternl/cbor/metadata'
+
+const metadata = toMetadatumJson(decodeMetadataHex('a16574797065738100'))
+if (typeof metadata === 'object' && !Array.isArray(metadata)) {
+
+  const roles = metadata.types
+  if (Array.isArray(roles)) console.log(roles)
+}
+```
+
 ## Metadata integers
 
 `@eternl/cbor/metadata` owns the typed transaction metadata and binary format.

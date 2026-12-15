@@ -4,6 +4,8 @@ import {
   it,
 }                             from 'vitest'
 
+import { decodeTransactionOutput as decodeBufferOutput } from '../decode-buffer'
+import { type EncodedTransactionOutput } from '../encode/types'
 import {
   type CborValue,
   cn,
@@ -15,6 +17,7 @@ import {
 }                             from '../lib'
 import {
   decodeTransactionCbor,
+  decodeTransactionOutput,
 }                             from './index'
 
 const createTxCbor            = () => {
@@ -65,6 +68,14 @@ const createTxCbor            = () => {
 }
 
 describe('decode', () => {
+
+  it('rejects non-numeric transaction output keys in both decoders', () => {
+
+    const output              = decodeCbor('a1613001') as EncodedTransactionOutput
+
+    expect(() => decodeTransactionOutput(output)).toThrow('Invalid transaction output key')
+    expect(() => decodeBufferOutput(output)).toThrow('Invalid transaction output key')
+  })
 
   it('decodes chunkless indefinite byte strings in legacy Plutus data', () => {
 

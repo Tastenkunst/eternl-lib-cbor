@@ -226,6 +226,7 @@ import {
   type CborMap,
   type CborNumber,
   type CborTag,
+  type CborValue,
   CborHexString,
   CborString,
   cn,
@@ -439,33 +440,31 @@ const isAtLeastEra            = (
   minimumEra:                 Era
 ) => getEraOrderIndex(era) >= getEraOrderIndex(minimumEra)
 
-export const encodeArray      =<T, S>(
+export const encodeArray      = <T extends CborValue, S>(
   items:                      CborArray<S>,
   encodeItem:                 (item: S) => T
 ): CborArray<T> | CborTag<CborArray<T>> => {
 
-  const _items                = items as CborArray<S>
   const arr                   = createCborArray<T>()
 
   updateEncodingInfo(arr, items)
 
   for (const item of items)   { arr.push(encodeItem(item)) }
 
-  if (_items.tag !== undefined) {
+  if (items.tag !== undefined) {
 
-    return createCborTag<CborArray>(arr, _items.tag!) as CborTag<CborArray>
+    return createCborTag(arr, items.tag)
   }
 
   return arr
 }
 
-export const encodeMapArray   =<T, S, K, V>(
-  items:                      CborMap,
+export const encodeMapArray   = <T extends CborValue, S extends CborValue, K, V>(
+  items:                      CborMap<K, V>,
   encodeKey:                  (  key: K, value: V) => T,
   encodeValue:                (value: V) => S
 ): CborMap<T, S> | CborTag<CborMap<T, S>> => {
 
-  const _items                = items as CborMap<K, V>
   const map                   = createCborMap<T, S>()
 
   updateEncodingInfo(map, items)
@@ -475,9 +474,9 @@ export const encodeMapArray   =<T, S, K, V>(
     map.push([ encodeKey(key, value), encodeValue(value) ])
   }
 
-  if (_items.tag !== undefined) {
+  if (items.tag !== undefined) {
 
-    return createCborTag<CborMap>(map, _items.tag)
+    return createCborTag(map, items.tag)
   }
 
   return map
@@ -849,7 +848,7 @@ const encodeCertificateFields = (
 
       const rewardsEntries    = <EncodedMIRWithdrawalMap>encodeMapArray(mir.rewardsMap,
 
-        (cred:   Credential)  => encodeCredential(cred) as EncodedStakeCredential,
+        (cred: Credential | CredentialBuffer) => encodeCredential(cred) as EncodedStakeCredential,
         (amount: Coin)        => encodeCoin(amount)
       )
 
@@ -2146,7 +2145,7 @@ export type RedeemerEncodingStyle = 'array' | 'map'
 
 const getRedeemerEncodingStyle = (
   era:                        Era | undefined,
-  redeemers?:                 CborArray,
+  redeemers?:                 CborArray<Redeemer | RedeemerBuffer>,
 ): RedeemerEncodingStyle | undefined => {
 
   // Preserve a decoded Conway legacy array. Newly authored Conway redeemers
@@ -2295,11 +2294,11 @@ export const encodeAuxiliaryData = (
     const auxData             = <EncodedAuxiliaryDataMap>createCborMap()
 
     if (auxiliaryData.metadata)        { auxData.push([ AUXILIARY_DATA_MAP_KEY.METADATA,          encodeTransactionMetadataMap(auxiliaryData.metadata) ]) }
-    if (auxiliaryData.nativeScripts)   { auxData.push([ AUXILIARY_DATA_MAP_KEY.NATIVE_SCRIPTS,    encodeArray(auxiliaryData.nativeScripts, encodeNativeScript) as CborArray ]) }
-    if (auxiliaryData.plutusV1Scripts) { auxData.push([ AUXILIARY_DATA_MAP_KEY.PLUTUS_V1_SCRIPTS, encodeArray(auxiliaryData.plutusV1Scripts, encodeHashNoNull) as CborArray ]) }
-    if (auxiliaryData.plutusV2Scripts) { auxData.push([ AUXILIARY_DATA_MAP_KEY.PLUTUS_V2_SCRIPTS, encodeArray(auxiliaryData.plutusV2Scripts, encodeHashNoNull) as CborArray ]) }
-    if (auxiliaryData.plutusV3Scripts) { auxData.push([ AUXILIARY_DATA_MAP_KEY.PLUTUS_V3_SCRIPTS, encodeArray(auxiliaryData.plutusV3Scripts, encodeHashNoNull) as CborArray ]) }
-    if (auxiliaryData.plutusV4Scripts) { auxData.push([ AUXILIARY_DATA_MAP_KEY.PLUTUS_V4_SCRIPTS, encodeArray(auxiliaryData.plutusV4Scripts, encodeHashNoNull) as CborArray ]) }
+    if (auxiliaryData.nativeScripts)   { auxData.push([ AUXILIARY_DATA_MAP_KEY.NATIVE_SCRIPTS,    encodeArray(auxiliaryData.nativeScripts, encodeNativeScript) as CborArray<EncodedNativeScript> ]) }
+    if (auxiliaryData.plutusV1Scripts) { auxData.push([ AUXILIARY_DATA_MAP_KEY.PLUTUS_V1_SCRIPTS, encodeArray(auxiliaryData.plutusV1Scripts, encodeHashNoNull) as CborArray<EncodedPlutusV1Script> ]) }
+    if (auxiliaryData.plutusV2Scripts) { auxData.push([ AUXILIARY_DATA_MAP_KEY.PLUTUS_V2_SCRIPTS, encodeArray(auxiliaryData.plutusV2Scripts, encodeHashNoNull) as CborArray<EncodedPlutusV2Script> ]) }
+    if (auxiliaryData.plutusV3Scripts) { auxData.push([ AUXILIARY_DATA_MAP_KEY.PLUTUS_V3_SCRIPTS, encodeArray(auxiliaryData.plutusV3Scripts, encodeHashNoNull) as CborArray<EncodedPlutusV3Script> ]) }
+    if (auxiliaryData.plutusV4Scripts) { auxData.push([ AUXILIARY_DATA_MAP_KEY.PLUTUS_V4_SCRIPTS, encodeArray(auxiliaryData.plutusV4Scripts, encodeHashNoNull) as CborArray<EncodedPlutusV4Script> ]) }
 
     restoreNumericMapEncoding(auxData as CborMap, auxiliaryData)
 

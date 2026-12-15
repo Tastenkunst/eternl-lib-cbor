@@ -59,6 +59,7 @@ import {
   type CborMap,
   type CborString,
   type CborTextString,
+  type CborValue,
   type EncodingInfo,
   type SizeInfo,
   type TagType,
@@ -2230,6 +2231,7 @@ export type PlutusV4ScriptSet   = CborArray<PlutusV4Script>
 
 export interface TransactionWitnessSet extends EncodingInfo {
 
+  keyOrder?:                  (number | UInt)[] | undefined
   vKeyWitness?:               VKeyWitnessSet      // Field 0: nonempty_set<vkeywitness>
   nativeScript?:              NativeScriptSet     // Field 1: nonempty_set<native_script>
   bootstrapWitness?:          BootstrapWitnessSet // Field 2: nonempty_set<bootstrap_witness>
@@ -2242,7 +2244,7 @@ export interface TransactionWitnessSet extends EncodingInfo {
 }
 
 export const createTransactionWitnessSet = (
-  keyOrder?:                  number[]
+  keyOrder?:                  TransactionWitnessSet['keyOrder']
 ): TransactionWitnessSet => {
 
   const ws                    = <TransactionWitnessSet>{}
@@ -2677,14 +2679,14 @@ export interface ByronTxInUtxo extends BufferState {
 export interface ByronTxInUnknown extends BufferState {
   kind:                       'unknown'
   type:                       number
-  value:                      any
+  value:                      CborValue
 }
 
 export type ByronTxIn         = ByronTxInUtxo | ByronTxInUnknown
 
 export interface ByronBootstrapAddressPayload extends BufferState {
   addressId:                  Hash28
-  attributes:                 CborMap<any, any>
+  attributes:                 CborMap<CborValue, CborValue>
   addressType:                UInt
 }
 
@@ -2701,7 +2703,7 @@ export interface ByronTxOut extends BufferState {
 export interface ByronTx extends BufferState {
   inputs:                     CborArray<ByronTxIn>
   outputs:                    CborArray<ByronTxOut>
-  attributes:                 CborMap<any, any>
+  attributes:                 CborMap<CborValue, CborValue>
 }
 
 export interface ByronScript extends BufferState {
@@ -2732,7 +2734,7 @@ export interface ByronTxWitnessRedeem extends BufferState {
 export interface ByronTxWitnessUnknown extends BufferState {
   kind:                       'unknown'
   type:                       number
-  value:                      any
+  value:                      CborValue
 }
 
 export type ByronTxWitness    =
@@ -2766,7 +2768,7 @@ export const createByronTxInUtxo = (
 
 export const createByronTxInUnknown = (
   type:                       number,
-  value:                      any
+  value:                      CborValue
 ): ByronTxInUnknown => {
 
   return {
@@ -2778,7 +2780,7 @@ export const createByronTxInUnknown = (
 
 export const createByronBootstrapAddressPayload = (
   addressId:                  Hash28,
-  attributes:                 CborMap<any, any>,
+  attributes:                 CborMap<CborValue, CborValue>,
   addressType:                UInt
 ): ByronBootstrapAddressPayload => {
 
@@ -2814,7 +2816,7 @@ export const createByronTxOut = (
 export const createByronTx = (
   inputs:                     CborArray<ByronTxIn>,
   outputs:                    CborArray<ByronTxOut>,
-  attributes:                 CborMap<any, any>
+  attributes:                 CborMap<CborValue, CborValue>
 ): ByronTx => {
 
   return {
@@ -2874,7 +2876,7 @@ export const createByronTxWitnessRedeem = (
 
 export const createByronTxWitnessUnknown = (
   type:                       number,
-  value:                      any
+  value:                      CborValue
 ): ByronTxWitnessUnknown => {
 
   return {
@@ -2908,14 +2910,14 @@ export const encodeByronBootstrapAddressBytes = (
     address.payload.addressId,
     address.payload.attributes,
     address.payload.addressType
-  ] as any)
+  ])
 
   const tagged                = createCborTag(payloadBytes, CBOR_TAG.TAG_24)
 
   return encodeCborBuffer([
     tagged,
     address.crc
-  ] as any)
+  ])
 }
 
 export const toShelleyInput   = (
@@ -2924,7 +2926,7 @@ export const toShelleyInput   = (
 
   if (byronIn.kind !== 'utxo') { return undefined }
 
-  return createTransactionInput(byronIn.transactionId, byronIn.index as any)
+  return createTransactionInput(byronIn.transactionId, byronIn.index)
 }
 
 export const toShelleyOutput  = (
@@ -2938,7 +2940,7 @@ export const toShelleyOutput  = (
 
   return createTransactionOutput(
     address,
-    createValue(byronOut.value as any)
+    createValue(byronOut.value)
   )
 }
 

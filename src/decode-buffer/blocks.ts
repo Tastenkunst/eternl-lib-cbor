@@ -493,7 +493,7 @@ const decodeShelleyBlockCbor  = (
 
   const invalidTransactions   =
     blockCbor.length === 5
-      ? decodeArray(blockCbor[4] as any, (i: TransactionIndex) => i) as unknown as TransactionIndex[]
+      ? decodeArray(blockCbor[4] as CborArray<TransactionIndex>, (i: TransactionIndex) => i)
       : []
 
   const decoded               = decodeTuple(createBlock(
@@ -741,7 +741,7 @@ export const decodeBlockCbor  = (
   if (!isCborArray(encoded))  { return undefined }
 
   // cardano-node stores multi-era blocks as: [tag, eraBlock]
-  if (encoded.length === 2 && isCborNumber(encoded[0] as any)) {
+  if (encoded.length === 2 && isCborNumber(encoded[0])) {
 
     const tag                 = (encoded[0] as CborNumber).toNumber()
 
@@ -1102,7 +1102,7 @@ export const decodeBlockCborForIngestion  = (
   if (!isCborArray(blockCbor))  { return undefined }
 
   // cardano-node stores multi-era blocks as: [tag, eraBlock]
-  if (blockCbor.length === 2 && isCborNumber(blockCbor[0] as any)) {
+  if (blockCbor.length === 2 && isCborNumber(blockCbor[0])) {
 
     const tag                 = (blockCbor[0] as CborNumber).toNumber()
 

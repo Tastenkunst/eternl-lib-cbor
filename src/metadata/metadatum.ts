@@ -9,13 +9,8 @@ import {
   createMetadatumText,
 }                             from '../decode'
 import { decodeNestedData }   from '../decode/nested-data'
+import { METADATUM_TYPE }     from '../encode'
 import {
-  type EncodedMetadatum,
-  METADATUM_TYPE,
-}                             from '../encode'
-import {
-  type CborArray,
-  type CborMap,
   type CborValue,
   CborHexString,
   CborString,
@@ -348,38 +343,11 @@ export const getEntryMetadatum = (
   return convertJsonToMetadatum((entry as MetadataJsonEntry).metadatum, schema, `metadata.${entry.label}`)
 }
 
+export type MetadatumJson     = string | number | MetadatumJson[] | { [key: string]: MetadatumJson }
 
-const toMetadatumListJson =<T, S>(
-  items:                      CborArray<S>,
-  encodeItem:                 (item: S) => T
-): Array<T> => {
-
-  const arr                   = new Array<T>()
-
-  for (const item of items)   { arr.push(encodeItem(item)) }
-
-  return arr
-}
-
-const toMetadatumMapJson =<T extends string | number | symbol, S, K, V>(
-  items:                      CborMap,
-  encodeKey:                  (  key: K) => T,
-  encodeValue:                (value: V) => S
-): Record<T, S> => {
-
-  const map                   = <Record<T, S>>{}
-
-  for (const [ key, value ] of items)   {
-
-    map[encodeKey(key)]       = encodeValue(value)
-  }
-
-  return map
-}
-
-export const toMetadatumJson = (
+export const toMetadatumJson  = (
   metadatum:                  TransactionMetadatum
-): any => {
+): MetadatumJson => {
 
   if (!metadatum || typeof metadatum !== 'object') { return metadatum }
   if (!metadatum.type)                             { return metadatum }
@@ -388,19 +356,19 @@ export const toMetadatumJson = (
 
   if (type === METADATUM_TYPE.MAP) {
 
-    return <CborMap<EncodedMetadatum, EncodedMetadatum>>toMetadatumMapJson(
-      metadatum.map,
-      (k: TransactionMetadatum) => toMetadatumJson(k),
-      (v: TransactionMetadatum) => toMetadatumJson(v)
-    )
+    const map: { [key: string]: MetadatumJson } = {}
+
+    for (const [ key, value ] of metadatum.map) {
+
+      map[String(toMetadatumJson(key))] = toMetadatumJson(value)
+    }
+
+    return map
   }
 
   if (type === METADATUM_TYPE.LIST) {
 
-    return <CborArray<EncodedMetadatum>>toMetadatumListJson(
-      metadatum.list,
-      (v: TransactionMetadatum) => toMetadatumJson(v)
-    )
+    return metadatum.list.map(toMetadatumJson)
   }
 
   if (type === METADATUM_TYPE.INTEGER) {

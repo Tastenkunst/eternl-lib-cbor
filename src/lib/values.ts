@@ -66,11 +66,11 @@ export interface EncodingInfo extends BufferState, SizeInfo {
   encoding?:                  CborEncoding    | undefined
   tag?:                       TagType         | undefined
   isMap?:                     boolean         | undefined
-  keyOrder?:                  any[]           | undefined // Any because cbor map keys can be anything.
+  keyOrder?:                  CborValue[]     | undefined
 }
 
-export interface CborArray<T = any>          extends Array<T>, EncodingInfo {}
-export interface   CborMap<K = any, T = any> extends CborArray<[K, T]>   {}
+export interface CborArray<T = CborValue>                  extends Array<T>, EncodingInfo {}
+export interface   CborMap<K = CborValue, T = CborValue> extends CborArray<[K, T]>   {}
 
 type CborSimpleValue =
   | number
@@ -145,15 +145,6 @@ export type CborValue         =
   | CborNumber
   | CborArray<CborValue>
   | CborMap<CborValue, CborValue>
-
-type MaybeCborBuffer          = any
-type MaybeCborByteString      = any
-type MaybeCborTextString      = any
-type MaybeCborTag             = any
-type MaybeCborString          = any
-type MaybeCborArray           = any
-type MaybeCborMap             = any
-type MaybeCborNumber          = any
 
 export interface DecodeOptions {
   trackPositions?:            boolean
@@ -273,21 +264,21 @@ export const createCborTag        = <T extends CborValue, Tag extends TagType = 
   }
 }
 
-export const isCborBuffer     = (value: MaybeCborBuffer):     value is CborBuffer      => {
+export const isCborBuffer     = (value: unknown): value is CborBuffer      => {
 
   return !!value && Buffer.isBuffer(value)
 }
-export const isCborByteString = (value: MaybeCborByteString): value is CborByteString  => {
+export const isCborByteString = (value: unknown): value is CborByteString  => {
 
   if (!value || typeof value !== 'object') { return false }
   if (!('chunks' in value))                { return false }
-  if (value.isText === true)              { return false }
+  if ('isText' in value && value.isText === true) { return false }
 
-  if (!Array.isArray((value as CborByteString).chunks)) { return false }
+  if (!Array.isArray(value.chunks)) { return false }
 
   if (value.chunks.length > 0) {
 
-    if (!Buffer.isBuffer((value as CborByteString).chunks[0])) {
+    if (!Buffer.isBuffer(value.chunks[0])) {
 
       return false
     }
@@ -295,24 +286,24 @@ export const isCborByteString = (value: MaybeCborByteString): value is CborByteS
 
   return true
 }
-export const isCborTextString = (value: MaybeCborTextString): value is CborTextString  => {
+export const isCborTextString = (value: unknown): value is CborTextString  => {
 
   if (!value || typeof value !== 'object') { return false }
   if (!('chunks' in value))                { return false }
 
-  if (!Array.isArray((value as CborTextString).chunks)) { return false }
+  if (!Array.isArray(value.chunks)) { return false }
 
   if (value.chunks.length > 0) {
 
-    if (typeof (value as CborTextString).chunks[0] !== 'string') {
+    if (typeof value.chunks[0] !== 'string') {
 
       return false
     }
   }
 
-  return value.chunks.length > 0 || value.isText === true
+  return value.chunks.length > 0 || ('isText' in value && value.isText === true)
 }
-export const isCborTag        = (value: MaybeCborTag):        value is CborTag         => {
+export const isCborTag        = (value: unknown): value is CborTag         => {
 
   if (!value || typeof value !== 'object') {
 
@@ -327,21 +318,21 @@ export const isIndefinite     = (arr: EncodingInfo | undefined): boolean        
 
   return arr.encoding === CBOR_ENCODING.INDEFINITE
 }
-export const isCborArray      = (arr: MaybeCborArray):          arr is CborArray       => {
+export const isCborArray      = (arr: unknown):   arr is CborArray         => {
 
   return Array.isArray(arr) && (arr as CborArray).isMap !== true
 }
-export const isCborMap        = (map: MaybeCborMap):            map is CborMap         => {
+export const isCborMap        = (map: unknown):   map is CborMap           => {
 
   return Array.isArray(map) && (map as CborMap).isMap === true
 }
-export const isCborNumber     = (num: MaybeCborNumber):         num is CborNumber      => {
+export const isCborNumber     = (num: unknown):   num is CborNumber        => {
 
   if (!num || typeof num !== 'object') { return false }
 
   return num instanceof Big
 }
-export const isCborString     = (str: MaybeCborString):         str is CborString      => {
+export const isCborString     = (str: unknown):   str is CborString        => {
 
   return typeof str === 'string' || str instanceof String
 }
@@ -399,7 +390,7 @@ const getEncoding             = (
 }
 
 const getMapKeyOrder          = <K>(
-  map:                        CborMap<K, any> | undefined
+  map:                        CborMap<K, unknown> | undefined
 ): K[] | undefined => {
 
   if (!map)                   { return undefined }
@@ -422,9 +413,13 @@ const getMapKeyOrder          = <K>(
   return keys
 }
 
+// Numeric and text keys can also be compared by their primitive values.
+type TextKey                  = string | CborString | CborHexString
+type LookupKey<K>             = K | (K extends CborNumber ? number : K extends TextKey ? TextKey : never)
+
 export const getMapValue      = <K, V>(
   map:                        CborMap<K, V> | undefined,
-  key:                        any
+  key:                        NoInfer<LookupKey<K>>
 ): V | undefined => {
 
   if (!map)                   { return undefined }
@@ -528,7 +523,7 @@ export const updateEncodingInfo = (
 
     } else if(isCborMap(source)) {
 
-      const keyOrder          = getMapKeyOrder(source) as number[]
+      const keyOrder          = getMapKeyOrder(source)
 
       if (keyOrder !== undefined) {
 

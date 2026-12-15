@@ -1,5 +1,7 @@
 import {
+  type Coin,
   type Transaction,
+  type TransactionInput,
   type TransactionOutput,
 }                             from '../decode'
 import {
@@ -52,8 +54,8 @@ export interface TxProtocolLimitValidationResult {
 }
 
 const toBigIntValue          = (
-  value:                      unknown
-): bigint => BigInt((value as any)?.toString?.() ?? value as any)
+  value:                      Coin
+): bigint => BigInt(value.toString())
 
 const getTrackedBytes        = (
   value:                      unknown
@@ -84,7 +86,7 @@ const getValueSize           = (
 }
 
 const getInputKey            = (
-  input:                      any
+  input:                      TransactionInput
 ): string => `${input.transactionId}#${input.index?.toString?.() ?? input.index}`
 
 export const validateTxProtocolLimits = (

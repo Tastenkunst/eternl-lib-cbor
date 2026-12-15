@@ -28,7 +28,8 @@ export const decodeSerializedScriptValue = <Native, Bytes>(
 
   if (!type.mod(1).eq(0) || type.lt(0) || type.gt(4)) { throw new Error(`Unknown script type: ${type}`) }
 
-  const script                = type.eq(0) ? native(source[1] as EncodedNativeScript) : bytes(source[1] as CborBuffer | CborByteString)
+  const payload               = (source as EncodedScript)[1]
+  const script                = type.eq(0) ? native(payload as EncodedNativeScript) : bytes(payload as CborBuffer | CborByteString)
 
   return decodeTuple(attachBytes({ type, script }, source), source)
 }

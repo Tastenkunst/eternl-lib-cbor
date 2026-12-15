@@ -5,8 +5,6 @@ import {
 }                             from 'vitest'
 
 import {
-  type CborMap,
-  type CborNumber,
   cn,
   decodeCbor,
   encodeCborBuffer,
@@ -17,6 +15,7 @@ import {
 import {
   createLedgerFieldOrder,
 }                             from './ledger-field-order'
+import { type EncodedMint }   from './types'
 
 const hash                    = 'ab'.repeat(28)
 const policy                  = `5f4059001c${hash}ff`
@@ -78,15 +77,15 @@ describe('explicit pinned Dijkstra ledger representation', () => {
 
   it('sorts chunked keys semantically without replacing their encoding objects or numeric values', () => {
 
-    const tree                = decodeCbor(mint, { trackPositions: false }) as CborMap
-    const assets              = tree[0]![1] as CborMap
+    const tree                = decodeCbor(mint, { trackPositions: false }) as EncodedMint
+    const assets              = tree[0]![1]
     const asset               = assets[0]![0]
-    const quantity            = assets[0]![1] as CborNumber
-    const ordered             = createLedgerFieldOrder(true)(tree, 'mint') as CborMap
+    const quantity            = assets[0]![1]
+    const ordered             = createLedgerFieldOrder(true)(tree, 'mint') as EncodedMint
 
     expect(ordered[0]![0]).toBe(tree[0]![0])
-    expect(ordered[0]![1][1][0]).toBe(asset)
-    expect(ordered[0]![1][1][1]).toBe(quantity)
+    expect(ordered[0]![1][1]![0]).toBe(asset)
+    expect(ordered[0]![1][1]![1]).toBe(quantity)
     expect(quantity.toFixed()).toBe('9007199254740993')
     assets[0]![1]             = cn('9007199254740994')
     expect(encodeDijkstraReferenceLedgerField(tree, 'mint').toString('hex')).toBe(sortedMint.replace('0020000000000001', '0020000000000002'))

@@ -11,6 +11,8 @@ import {
   createCborTag,
   decodeCbor,
   encodeCborBuffer,
+  isCborArray,
+  isCborNumber,
 }                             from './index'
 
 it.each([
@@ -48,7 +50,16 @@ it('encodes an edited deep leaf rather than reusing tracked bytes', () => {
   const value                 = decodeCbor(prefix + '1800') as CborArray
   let leaf                    = value
 
-  for (let i = 1; i < 20_000; i++) { leaf = leaf[0] }
+  for (let i = 1; i < 20_000; i++) {
+
+    const next                = leaf[0]
+
+    if (!isCborArray(next))   { throw new Error('Expected nested array') }
+
+    leaf                      = next
+  }
+
+  if (!isCborNumber(leaf[0])) { throw new Error('Expected integer leaf') }
 
   leaf[0]                     = cn(256, leaf[0].additionalInfo)
 

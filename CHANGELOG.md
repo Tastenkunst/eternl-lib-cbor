@@ -4,6 +4,7 @@ This history summarizes CBOR releases. Earlier npm versions retain their origina
 
 ## Unreleased
 
+- Type raw CBOR containers, map lookups, Byron payloads and recursive metadata JSON. Callers must narrow decoded values before reading application-specific fields.
 - Include the changelog in the npm archive so the package index works offline.
 
 ## 0.70.1

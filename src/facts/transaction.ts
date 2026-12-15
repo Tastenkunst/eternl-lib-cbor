@@ -59,7 +59,7 @@ export const extractTransactionFacts = (cbor: Buffer, era: number, options: Fact
   const witnesses             = decoded.witnessSet
   const auxiliary             = decoded.auxiliaryData
   if (body.subTransactions || body.directDeposits || body.accountBalanceIntervals || witnesses.plutusV4Script ||
-    (auxiliary && 'plutusV4Scripts' in auxiliary && auxiliary.plutusV4Scripts) || body.keyOrder?.some(key => key > 22)) {
+    (auxiliary && 'plutusV4Scripts' in auxiliary && auxiliary.plutusV4Scripts) || body.keyOrder?.some(key => Number(key) > 22)) {
 
     throw new Error('Unsupported future transaction facts fields')
   }

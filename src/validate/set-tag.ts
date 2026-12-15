@@ -49,7 +49,7 @@ const isUpdateCommitteeAction = (
 }
 
 export const hasSetTag258     = (
-  setLike:                    CborArray
+  setLike:                    CborArray<unknown>
 ): boolean => {
 
   const maybeTag              = setLike.tag
@@ -60,7 +60,7 @@ export const hasSetTag258     = (
 }
 
 export const setSetTag258     = (
-  setLike:                    CborArray,
+  setLike:                    CborArray<unknown>,
   useTag258:                  boolean
 ) => {
 
@@ -76,7 +76,7 @@ export const setSetTag258     = (
 
 const getPoolOwnerSetList     = (
   txBody:                     TransactionBody | TransactionBodyBuffer | SubTransactionBody | SubTransactionBodyBuffer
-): CborArray[] => {
+): CborArray<unknown>[] => {
 
   if (!txBody.certificates)   { return [] }
 
@@ -87,7 +87,7 @@ const getPoolOwnerSetList     = (
 
 const getMembersToRemoveSetList = (
   txBody:                     TransactionBody | TransactionBodyBuffer | SubTransactionBody | SubTransactionBodyBuffer
-): CborArray[] => {
+): CborArray<unknown>[] => {
 
   if (!txBody.proposalProcedures) { return [] }
 
@@ -109,9 +109,9 @@ export const getSubTransactionList = (
 
 export const getBodySetLikeList = (
   txBody:                     TransactionBody | TransactionBodyBuffer | SubTransactionBody | SubTransactionBodyBuffer
-): CborArray[] => {
+): CborArray<unknown>[] => {
 
-  const setLikeList: CborArray[] = [ txBody.inputs ]
+  const setLikeList: CborArray<unknown>[] = [ txBody.inputs ]
 
   if (txBody.certificates)       { setLikeList.push(txBody.certificates) }
   if (txBody.guards)             { setLikeList.push(txBody.guards)       }
@@ -132,11 +132,11 @@ export const getBodySetLikeList = (
 
 export const getWitnessSetLikeList = (
   witnessSet:                 TransactionWitnessSet | TransactionWitnessSetBuffer | undefined
-): CborArray[] => {
+): CborArray<unknown>[] => {
 
   if (!witnessSet)            { return [] }
 
-  const setLikeList: CborArray[] = []
+  const setLikeList: CborArray<unknown>[] = []
 
   if (witnessSet.vKeyWitness)      { setLikeList.push(witnessSet.vKeyWitness)      }
   if (witnessSet.nativeScript)     { setLikeList.push(witnessSet.nativeScript)     }

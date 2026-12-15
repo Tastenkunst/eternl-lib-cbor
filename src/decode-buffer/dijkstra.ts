@@ -56,7 +56,7 @@ const transaction             = <F extends DijkstraParentTransactionFrame>(frame
 
   if (body.subTransactions) {
 
-    updateEncodingInfo(subTransactions as CborArray, body.subTransactions as CborArray)
+    updateEncodingInfo(subTransactions as CborArray<unknown>, body.subTransactions as CborArray<unknown>)
   }
 
   return {

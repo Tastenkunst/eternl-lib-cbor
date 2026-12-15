@@ -88,7 +88,8 @@ try {
   ]
 
   await writeFile(join(directory, 'consumer.mts'), consumer.join('\n'))
-  execFileSync('tsc', [ '--ignoreConfig', '--noEmit', '--strict', '--module', 'NodeNext', '--target', 'ES2022', '--types', 'node', 'consumer.mts' ],
+  await copyFile(new URL('./consumer-types.mts', import.meta.url), join(directory, 'consumer-types.mts'))
+  execFileSync('tsc', [ '--ignoreConfig', '--noEmit', '--strict', '--module', 'NodeNext', '--target', 'ES2022', '--types', 'node', 'consumer.mts', 'consumer-types.mts' ],
     { cwd: directory, stdio: 'inherit' })
 
   console.log(`Verified ${entries.length} packed entry points in ESM, CommonJS and TypeScript.`)

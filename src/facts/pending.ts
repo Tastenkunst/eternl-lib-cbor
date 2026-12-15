@@ -83,7 +83,7 @@ export const extractPendingTransactionFacts = (cbor: Buffer, era: number, option
 
   if (parts.nextOffset !== cbor.length || parts.items.length !== (era < 5 ? 3 : 4) || !decoded || decoded.body.subTransactions
     || decoded.body.directDeposits || decoded.body.accountBalanceIntervals || decoded.witnessSet.plutusV4Script
-    || decoded.body.keyOrder?.some(key => key > 22)
+    || decoded.body.keyOrder?.some(key => Number(key) > 22)
     || decoded.auxiliaryData && 'plutusV4Scripts' in decoded.auxiliaryData && decoded.auxiliaryData.plutusV4Scripts) {
 
     throw new Error('Unsupported pending transaction fields')

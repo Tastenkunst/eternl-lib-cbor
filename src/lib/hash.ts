@@ -308,7 +308,7 @@ export const encodeScriptHashBuffer = (
     return hashScriptBytes(type, bytes)
   }
 
-  let encodedScript: any
+  let encodedScript: EncodedNativeScript | EncodedPlutusV1Script | undefined
 
   if (type === SCRIPT_TYPE.NATIVE_SCRIPT.toNumber()) {
 

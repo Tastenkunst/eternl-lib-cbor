@@ -8,7 +8,7 @@ import {
 // Numeric record maps are reconstructed from named fields. Restore their key
 // CborNumbers as well as their order, while keeping edited/added field values.
 export const restoreNumericMapEncoding = (
-  target:                     CborMap<CborNumber>,
+  target:                     CborMap,
   source:                     EncodingInfo,
   defaultOrder?:              CborNumber[],
 ): void => {

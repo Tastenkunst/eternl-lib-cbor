@@ -19,6 +19,7 @@ import {
   type EncodedAssetNameMap,
   type EncodedAttributes,
   type EncodedAuxDataHash,
+  type EncodedAuxiliaryArray,
   type EncodedAuxiliaryData,
   type EncodedAuxiliaryDataMap,
   type EncodedBootstrapWitness,
@@ -1847,6 +1848,8 @@ export const decodeTransactionOutput = (
 
     for (const [ k, v ] of output) {
 
+      if (!isCborNumber(k))   { throw new Error('Invalid transaction output key') }
+
            if (k.eq(OUTPUT_MAP_KEY.ADDRESS))    { address    =   decodeAddress(v as EncodedAddress) }
       else if (k.eq(OUTPUT_MAP_KEY.VALUE))      { value      =     decodeValue(v as EncodedValue) }
       else if (k.eq(OUTPUT_MAP_KEY.DATUM))      { datum      =     decodeDatum(v as EncodedDatum) }
@@ -2480,8 +2483,9 @@ export const decodeAuxiliaryData = (
 
   } else if (isCborArray(data)) {                        // shelley_ma_auxiliary_data
 
-    const metadata            = decodeTransactionMetadataMap(data[0])
-    const nativeScripts       = decodeArray(data[1], decodeNativeScript)
+    const [ entries, scripts ] = data as EncodedAuxiliaryArray
+    const metadata            = decodeTransactionMetadataMap(entries)
+    const nativeScripts       = decodeArray(scripts, decodeNativeScript)
 
     const aux                 = createShelleyMaAuxiliaryData(metadata, nativeScripts)
 
@@ -2656,7 +2660,7 @@ export const decodeByronBootstrapAddress = (
 
   const payload               = attachBytes(createByronBootstrapAddressPayload(
     decodeHashNoNull(addressIdMaybe),
-    attributesMaybe as any,
+    attributesMaybe,
     addressTypeMaybe as UInt
   ), embedded)
 
@@ -2697,7 +2701,7 @@ export const decodeByronTx    = (
   const inputs                = decodeArray(inputsMaybe, (i: CborValue) => decodeByronTxIn(i))
   const outputs               = createCborArray<ByronTxOut>()
 
-  updateEncodingInfo(outputs, outputsMaybe as any)
+  updateEncodingInfo(outputs, outputsMaybe as CborArray)
 
   for (const item of outputsMaybe) {
 
@@ -2707,7 +2711,7 @@ export const decodeByronTx    = (
     outputs.push(out)
   }
 
-  return attachBytes(createByronTx(inputs as CborArray<ByronTxIn>, outputs as CborArray<ByronTxOut>, attrsMaybe as any), tx)
+  return attachBytes(createByronTx(inputs, outputs, attrsMaybe), tx)
 }
 
 export const decodeByronWitness = (
